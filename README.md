@@ -2,7 +2,7 @@
 
 Eine Web-App für Zimmerpflanzen, die man aufs Handy installieren kann (PWA):
 
-- **Heute**: Aufgaben pro Tag gebündelt (Giessen, Düngen, Foto-Check), nach Raum gruppiert, mit Kalender für die nächsten 4 Monate
+- **Heute**: Aufgaben pro Tag gebündelt (Giessen, Düngen, Foto-Check), nach Raum gruppiert und raumweise abhakbar, mit Wochen- und Monatskalender für die nächsten 4 Monate
 - **Pflanzen**: Sammlung mit Fotos und schwarz-weissen botanischen Skizzen, Feuchtigkeitsanzeige, Verlauf und Gesundheitskurve pro Pflanze
 - **Pflanzendoktor**: Diagnose aus Fotos und Beschreibung, mit passenden Produkten von feey
 - **Neu**: Pflanzenfinder für deinen Standort und Anleitung nach dem Kauf (erste Wochen, Umtopfen, Erde)
@@ -96,7 +96,7 @@ Ohne `KV_REST_API_URL` und `KV_REST_API_TOKEN` liegen die Daten nur im Arbeitssp
 | Datei | Zweck |
 | --- | --- |
 | `public/index.html` | Seite, Navigation, Einbindung |
-| `public/app.css` | Design (hell und dunkel, Grün nur für Akzente) |
+| `public/app.css`, `public/fonts/` | Design (hell und dunkel, Grün nur für Akzente) und Schriften (Instrument Sans und Serif, selbst gehostet, funktioniert offline) |
 | `public/app.js` | Die ganze App-Logik und Ansichten |
 | `public/runtime.js` | Anmeldung, Abgleich mit dem Server, Kopie für offline, Fotos, Sicherung, Übernahme alter Daten, Verbindung zur KI |
 | `public/sw.js`, `public/manifest.webmanifest`, `public/icons/` | Installierbar und offline nutzbar |

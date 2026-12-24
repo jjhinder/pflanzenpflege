@@ -15,7 +15,7 @@ const API = { "/api/claude": claude, "/api/auth": auth, "/api/household": househ
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT = join(process.cwd(), "public");
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".json": "application/json" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".json": "application/json", ".woff2": "font/woff2" };
 
 createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");

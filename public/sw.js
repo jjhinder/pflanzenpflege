@@ -1,7 +1,7 @@
 /* Service Worker: hält die App offline verfügbar. Daten- und KI-Anfragen gehen immer ans Netz, Fotos werden zwischengespeichert. */
-const CACHE = "pflanzenpflege-v4";
+const CACHE = "pflanzenpflege-v5";
 const PHOTOS = "pflanzenpflege-photos";
-const SHELL = ["/", "/index.html", "/app.css", "/app.js", "/runtime.js", "/schedule.js", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", "/icons/apple-touch-icon.png"];
+const SHELL = ["/", "/index.html", "/app.css", "/app.js", "/runtime.js", "/schedule.js", "/manifest.webmanifest", "/fonts/instrument-sans.woff2", "/fonts/instrument-serif-italic.woff2", "/icons/icon.svg", "/icons/icon-192.png", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -22,12 +22,11 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (url.pathname.startsWith("/api/")) return;
-  const isFont = url.origin === "https://fonts.googleapis.com" || url.origin === "https://fonts.gstatic.com";
-  if (url.origin !== self.location.origin && !isFont) return;
+  if (url.origin !== self.location.origin) return;
   // Netz zuerst (damit Updates sofort ankommen), Cache als Rückfall für offline.
   e.respondWith(
     fetch(req).then(res => {
-      if (res.ok || res.type === "opaque") { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req).then(r => r || (req.mode === "navigate" ? caches.match("/index.html") : Response.error())))
   );
