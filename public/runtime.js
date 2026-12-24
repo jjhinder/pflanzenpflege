@@ -526,7 +526,7 @@
         el.innerHTML = `<div class="auth-wrap">
           <div class="auth-mark">${LEAF}</div>
           <p class="kicker">Pflanzenpflege</p>
-          <h1 class="headline" id="auth-title">${opts.expired ? "Bitte neu anmelden." : st.invite ? "Willkommen im <em>Haushalt</em>." : reg ? "Neues <em>Konto</em>." : "Willkommen <em>zurück</em>."}</h1>
+          <h1 class="headline" id="auth-title">${opts.expired ? "Bitte neu anmelden" : st.invite ? "Willkommen im Haushalt" : reg ? "Neues Konto" : "Willkommen zurück"}</h1>
           <p class="lede">${st.invite ? "Du wurdest eingeladen. Erstelle ein Konto, dann siehst du dieselben Pflanzen wie alle im Haushalt." : reg ? "Ein Konto gehört zu einem Haushalt. Alle im Haushalt pflegen dieselben Pflanzen, jede Person von ihrem eigenen Gerät aus." : "Melde dich an, um deine Pflanzen auf diesem Gerät zu sehen."}</p>
           <div class="pills" role="group" aria-label="Anmelden oder registrieren">
             <button type="button" class="pill" data-auth-mode="login" aria-pressed="${!reg}">Anmelden</button>
@@ -592,7 +592,7 @@
       el.innerHTML = `<div class="auth-wrap">
         <div class="auth-mark">${LEAF}</div>
         <p class="kicker">Einladung</p>
-        <h1 class="headline" id="auth-title">Einem <em>Haushalt</em> beitreten?</h1>
+        <h1 class="headline" id="auth-title">Einem Haushalt beitreten?</h1>
         <p class="lede">Du bist als ${esc(me.user.name)} im Haushalt «${esc(me.household.name)}» angemeldet. Mit dem Code ${esc(code)} wechselst du in den Haushalt, der dich eingeladen hat.</p>
         <section class="panel"><p>${solo ? "Deine bisherigen Pflanzen nimmst du mit, sie erscheinen danach im neuen Haushalt." : "Deine bisherigen Pflanzen bleiben bei den anderen im alten Haushalt."}</p>
         <p class="err" role="alert"></p>
@@ -617,7 +617,7 @@
       el.innerHTML = `<div class="auth-wrap">
         <div class="auth-mark">${LEAF}</div>
         <p class="kicker">Umzug</p>
-        <h1 class="headline" id="auth-title">Pflanzen <em>mitnehmen</em>?</h1>
+        <h1 class="headline" id="auth-title">Pflanzen mitnehmen?</h1>
         <p class="lede">In diesem Browser sind noch ${legacy.count === 1 ? "1 Pflanze" : legacy.count + " Pflanzen"} aus der früheren Version gespeichert, mit Fotos und Verlauf. Sollen sie in den Haushalt «${esc(me.household.name)}» übernommen werden?</p>
         <section class="panel"><p class="muted small">Pflanzen, die es im Haushalt schon gibt, bleiben unverändert. Du kannst das auch später im Profil oben rechts machen.</p>
         <p class="status" role="status"></p><p class="err" role="alert"></p>

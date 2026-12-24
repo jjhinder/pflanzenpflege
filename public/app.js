@@ -11,12 +11,27 @@ const VIEWS = ["heute", "pflanzen", "neu", "plan", "verlauf", "profil"];
 const CAL_DAYS = 120;
 const IC = {
   water: `<svg viewBox="0 0 24 24"><path d="M12 3.2c3.6 4.3 6.2 7.8 6.2 10.8a6.2 6.2 0 0 1-12.4 0c0-3 2.6-6.5 6.2-10.8z"/></svg>`,
-  fert: `<svg viewBox="0 0 24 24"><path d="M6 21h12"/><path d="M7.5 21l1-9h7l1 9"/><path d="M9.5 12V8.5a2.5 2.5 0 0 1 5 0V12"/><path d="M12 3v2"/></svg>`,
+  fert: `<svg viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v4L7 11v8a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8l-3-3.5v-4"/><path d="M12 18v-3.2c0-1.7 1-2.8 2.8-2.8 0 1.7-1 2.8-2.8 2.8"/></svg>`,
   photo: `<svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg>`,
   crit: `<svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>`,
   repot: `<svg viewBox="0 0 24 24"><path d="M6 13h12l-1.4 7.5H7.4z"/><path d="M5 13h14"/><path d="M12 13V9"/><path d="M12 9c0-2.6 1.7-4.3 4.6-4.3 0 2.6-1.7 4.3-4.6 4.3z"/><path d="M9 4.5l-2 2 2 2"/></svg>`,
-  check: `<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`
+  check: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
+  doctor: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v5a4.5 4.5 0 0 0 9 0V4"/><path d="M10.5 13.5V16a4 4 0 0 0 8 0v-1.5"/><circle cx="18.5" cy="12.5" r="2"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5C7 16 4 13 4 9.5A4 4 0 0 1 12 8a4 4 0 0 1 8 1.5c0 3.5-3 6.5-8 10z"/></svg>`,
+  book: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2z"/><path d="M12 6.5v13"/></svg>`,
+  cutting: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11h10l-1.2 9.5H8.2z"/><path d="M7.6 15h8.8"/><path d="M12 15V8"/><path d="M12 8c0-2.7 1.8-4.5 5-4.5C17 6.2 15.2 8 12 8z"/></svg>`,
+  pen: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5z"/><path d="M14 7l3 3"/></svg>`,
+  sketch: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c3-8 5-10 6.5-9s-3 7-1 8 3.5-5 5-4-.5 4 1 4.5S18.5 15 20 14"/></svg>`,
+  trash: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9.5 7V4.5h5V7M7 7l1 12.5h8L17 7"/></svg>`,
+  left: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>`,
+  right: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>`
 };
+/* Welches Zeichen im Verlauf für welchen Eintrag steht */
+const EV_IC = { water: "water", skip: "water", fert: "fert", repot: "repot", repotlater: "repot", potted: "repot", cutting: "cutting", born: "cutting", photo: "photo", scan: "photo", check: "heart", doctor: "doctor" };
+const EV_DONE = { water: "gegossen", fert: "gedüngt", photo: "fotografiert", repot: "umgetopft" };
+/* Giessmenge in Worten, wie man sie beim Giessen braucht */
+const AMOUNT_TEXT = { Wenig: "Wenig Wasser", Mittel: "Mittlere Menge", Viel: "Viel Wasser", Tauchen: "Tauchen" };
+const amountText = p => AMOUNT_TEXT[p.amount] || AMOUNT_TEXT.Mittel;
 const FEEY = {
   schaedlinge: { name: "Mittel gegen Zimmerpflanzen-Schädlinge", path: "products/mittel-gegen-schadlinge", use: "Blattläuse, Spinnmilben, Thripse und andere saugende Schädlinge" },
   raubmilben: { name: "Raubmilben (Nützlinge)", path: "products/raubmilben", use: "Spinnmilben und Thripse biologisch bekämpfen" },
@@ -36,7 +51,7 @@ const S = {
   db: null, user: null, assets: null, sample: null, imgLimits: null, uid: null,
   acct: { invite: null, err: "", busy: "", keyEdit: false, pwEdit: false, nameEdit: false, leave: false },
   canWrite: true, plants: [], loaded: false, stale: false, dbMissing: false, dbError: null,
-  names: {}, sheet: null, day: 0, filter: { q: "", room: "" }, plan: null, prevM: {},
+  names: {}, sheet: null, day: 0, month: null, histMax: 60, open: new Set(), filter: { q: "", room: "", sort: "room" }, plan: null, prevM: {},
   settings: { photoCheckDays: 14, seasonal: true }, lastRoom: "",
   push: { checked: false, busy: "", err: "", on: false }, usage: null, usageBusy: false,
   finder: { light: "Hell, indirekt", effort: "Normal", size: "Mittel (Tisch, Kommode)", room: "", pets: false, wish: "", have: "", busy: false, error: "", result: null }
@@ -262,11 +277,6 @@ function sketchPanel() {
   const label = outdated ? (missing === 1 ? "Skizze neu zeichnen" : `${missing} Skizzen neu zeichnen`) : (missing === 1 ? "Skizze zeichnen" : `${missing} Skizzen zeichnen`);
   return `<section class="panel compact"><p><strong>Skizzen für die Übersicht</strong></p><p class="muted small">${why}. Claude zeichnet sie aus dem Foto in Schwarzweiss: detailreich und naturgetreu, die ganze Pflanze mit Topf.</p><div class="btn-row"><button class="btn primary sm" data-sketch-all>${label}</button></div></section>`;
 }
-function tube(p) {
-  const m = moisture(p);
-  const from = S.prevM[p.id] ?? 0;
-  return `<span class="tube${m === 0 ? " empty" : ""}" data-m="${m.toFixed(3)}" data-id="${esc(p.id)}" role="img" aria-label="Substratfeuchte ${Math.round(m * 100)} Prozent"><i style="height:${(from * 100).toFixed(1)}%"></i></span>`;
-}
 function hbar(p) {
   const m = moisture(p);
   const from = S.prevM[p.id] ?? 0;
@@ -277,7 +287,7 @@ function fillMeters() {
     document.querySelectorAll("[data-m]").forEach(el => {
       const m = Number(el.dataset.m), i = el.firstElementChild;
       if (!i) return;
-      if (el.classList.contains("tube")) i.style.height = (m * 100) + "%"; else i.style.width = (m * 100) + "%";
+      i.style.width = (m * 100) + "%";
       S.prevM[el.dataset.id] = m;
     });
   }));
@@ -310,7 +320,7 @@ function meButton() {
   const ini = me ? (me.user.name || "?").trim().charAt(0).toUpperCase() : "";
   return `<a class="me-btn" href="#profil" aria-label="Profil und Einstellungen" title="Profil und Einstellungen"${view() === "profil" ? ' aria-current="page"' : ""}>${ini ? esc(ini) : `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>`}</a>`;
 }
-function kicker(text) { return `<div class="top-row"><p class="kicker">Pflanzenpflege · ${esc(text)}</p>${meButton()}</div>`; }
+function kicker(text) { return `<div class="top-row"><p class="kicker">${esc(text)}</p>${meButton()}</div>`; }
 
 /* ---------- writing ---------- */
 function writeMsg(e) {
@@ -380,8 +390,10 @@ function snooze(id, n) {
   if (!p) return;
   logAction(id, "skip", { snoozeUntil: addDays(today(), n) }, `${nm(p)} ${n === 1 ? "auf morgen" : `um ${n} Tage`} verschoben`, { days: n });
 }
-function waterAll() {
-  const due = S.plants.filter(p => dueIn(p) <= 0);
+/* Alle fälligen Pflanzen giessen, wahlweise nur in einem Raum */
+function waterAll(room) {
+  const due = S.plants.filter(p => dueIn(p) <= 0 && (room == null || (str(p.room, 60) || "Ohne Raum") === room));
+  if (!due.length) return;
   const undo = [];
   for (const p of due) {
     const entry = mkEntry("water", { late: Math.max(0, -dueIn(p)) });
@@ -395,6 +407,16 @@ function waterAll() {
       log: logOf(cur).filter(x => x.t !== u.t)
     })).catch(writeErr));
   });
+}
+/* Haken zuerst zeigen, dann abhaken: die Zeile verschwindet erst, wenn man gesehen hat, dass es geklappt hat */
+const ticking = new Set();
+function tick(btn, id, action) {
+  const key = id + action.name;
+  if (ticking.has(key)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { action(id); return; }
+  ticking.add(key);
+  btn.closest(".task").classList.add("ticked");
+  setTimeout(() => { ticking.delete(key); action(id); }, 320);
 }
 function fertAll() {
   const due = S.plants.filter(p => { const f = fertDue(p); return f !== null && f <= 0; });
@@ -618,36 +640,6 @@ function emptyState() {
   </section>`;
 }
 const canScan = () => !!(S.sample && S.imgLimits && S.canWrite);
-function photoCheckSection() {
-  if (!canPhotoCheck()) return "";
-  const due = S.plants.map(p => ({ p, d: photoDueIn(p) })).filter(x => x.d !== null && x.d <= 0).sort((a, b) => a.d - b.d || byName(a.p, b.p));
-  if (!due.length) return "";
-  const shown = due.slice(0, 5);
-  const rows = shown.map(({ p }) => {
-    const last = lastPhoto(p);
-    const meta = last && validYmd(last.d) ? `Letztes Foto ${ago(last.d)}` : "Noch kein Zustandsfoto";
-    const acts = `<input id="pcq-${esc(p.id)}" class="vh" type="file" accept="image/*" capture="environment" data-photocheck="${esc(p.id)}"><label class="btn water sm" for="pcq-${esc(p.id)}">${CAM_ICON}Foto machen</label>`;
-    return row(p, { meta, chip: healthChip(p.health) || `<span class="chip c-mute">Foto-Check</span>`, acts });
-  }).join("");
-  return section("Foto-Check vom Pflanzendoktor", due.length,
-    `<p class="muted small" style="margin:-4px 0 10px">Ein Foto pro Pflanze, bei Tageslicht und mit der ganzen Pflanze. Claude vergleicht es mit dem letzten Foto.</p><ul class="rows">${rows}</ul>` +
-    (due.length > shown.length ? `<p class="muted small" style="margin-top:8px">Und ${plural(due.length - shown.length, "weitere Pflanze", "weitere Pflanzen")}, sobald diese erledigt sind.</p>` : ""));
-}
-function row(p, opts) {
-  const o = Object.assign({ d: null, acts: "", chip: "", note: false, meta: null }, opts);
-  const meta = o.meta != null ? o.meta : [str(p.room, 60), p.amount ? `Menge ${p.amount.toLowerCase()}` : ""].filter(Boolean).join(" · ");
-  const chip = o.chip || (o.d != null ? dueChip(o.d) : "");
-  return `<li class="row${o.acts ? "" : " simple"}" data-open="${esc(p.id)}" tabindex="0">
-    ${tube(p)}${thumb(p)}
-    <div class="row-main"><span class="row-name">${esc(nm(p))}</span>${meta ? `<span class="row-meta">${esc(meta)}</span>` : ""}${o.note && p.careNote ? `<span class="row-note">${esc(str(p.careNote, 300))}</span>` : ""}</div>
-    <div class="row-chip">${chip}</div>
-    ${o.acts ? `<div class="row-acts">${o.acts}</div>` : ""}
-  </li>`;
-}
-function waterActs(p) {
-  if (!S.canWrite) return "";
-  return `<button class="btn water sm" data-water="${esc(p.id)}">Gegossen</button><button class="btn ghost sm" data-snooze="${esc(p.id)}">Erde noch feucht</button>`;
-}
 function calendar() {
   const t = today(), end = addDays(t, CAL_DAYS - 1);
   const wc = new Map(), fc = new Map(), rc = new Map();
@@ -658,15 +650,34 @@ function calendar() {
     if (r) { const d = r; if (d <= end) rc.set(d, (rc.get(d) || 0) + 1); }
   });
   const sel = addDays(t, S.day);
-  const days = [...Array(CAL_DAYS)].map((_, i) => addDays(t, i));
-  return `<div class="cal">
-    <div class="cal-head"><span class="cal-month">${esc(dateFmt(sel, { month: "long", year: "numeric" }))}</span>${S.day ? `<button class="linkish" data-day="0">Zurück zu heute</button>` : `<span class="muted small">Wischen für die nächsten Monate</span>`}</div>
-    <div class="strip hscroll" data-keep="strip" role="group" aria-label="Kalender der nächsten ${CAL_DAYS} Tage">${days.map((d, i) => {
-      const w = wc.get(d) || 0, f = fc.get(d) || 0, r = rc.get(d) || 0, first = d.slice(8) === "01";
-      const wd = i === 0 ? "Heute" : first ? dateFmt(d, { month: "short" }).replace(".", "") : dateFmt(d, { weekday: "short" }).replace(".", "");
-      return `<button class="day${first ? " mstart" : ""}" data-day="${i}" aria-pressed="${S.day === i}" aria-label="${esc(dayLabel(d))}: ${plural(w, "Pflanze giessen", "Pflanzen giessen")}${f ? `, ${f} düngen` : ""}${r ? `, ${r} umtopfen` : ""}"><span class="wd">${esc(wd)}</span><span class="dn">${Number(d.slice(8))}</span><span class="dc">${w || ""}${f ? `<i class="fd"></i>` : ""}${r ? `<i class="rd"></i>` : ""}</span></button>`;
-    }).join("")}</div>
-  </div>`;
+  const cell = (d, i, wd) => {
+    const w = wc.get(d) || 0, f = fc.get(d) || 0, r = rc.get(d) || 0;
+    const what = [w ? plural(w, "Pflanze giessen", "Pflanzen giessen") : "", f ? `${f} düngen` : "", r ? `${r} umtopfen` : ""].filter(Boolean).join(", ") || "nichts zu tun";
+    return `<button class="day${i === 0 ? " today" : ""}" data-day="${i}" aria-pressed="${S.day === i}" aria-label="${esc(dayLabel(d))}: ${what}">${wd ? `<span class="wd">${esc(wd)}</span>` : ""}<span class="dn">${Number(d.slice(8))}</span><span class="dc">${w ? `<b>${w}</b>` : ""}${f ? `<i class="fd"></i>` : ""}${r ? `<i class="rd"></i>` : ""}</span></button>`;
+  };
+  const open = S.month !== null;
+  const shown = open ? S.month : sel.slice(0, 7);
+  let body;
+  if (open) {
+    const first = `${S.month}-01`, lead = (new Date(utc(first)).getUTCDay() + 6) % 7;
+    const len = diffDays(first, SC.addMonths(first, 1));
+    const cells = [...Array(len)].map((_, k) => {
+      const d = addDays(first, k), i = diffDays(t, d);
+      return i < 0 || i >= CAL_DAYS ? `<span class="day off" aria-hidden="true"><span class="dn">${k + 1}</span></span>` : cell(d, i);
+    }).join("");
+    body = `<div class="month"><div class="month-wd" aria-hidden="true">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(x => `<span>${x}</span>`).join("")}</div><div class="month-grid" role="group" aria-label="${esc(dateFmt(first, { month: "long", year: "numeric" }))}">${`<span></span>`.repeat(lead)}${cells}</div>
+      <p class="legend"><span><b>3</b> Pflanzen giessen</span><span><i class="fd"></i>düngen</span><span><i class="rd"></i>umtopfen</span></p></div>`;
+  } else {
+    body = `<div class="strip hscroll" data-keep="strip" role="group" aria-label="Kalender der nächsten ${CAL_DAYS} Tage">${[...Array(CAL_DAYS)].map((_, i) => {
+      const d = addDays(t, i);
+      return cell(d, i, d.slice(8) === "01" ? dateFmt(d, { month: "short" }).replace(".", "") : dateFmt(d, { weekday: "short" }).replace(".", ""));
+    }).join("")}</div>`;
+  }
+  const nav = open ? `<button class="icon-btn" data-month="-1" aria-label="Voriger Monat"${S.month <= t.slice(0, 7) ? " disabled" : ""}>${IC.left}</button><button class="icon-btn" data-month="1" aria-label="Nächster Monat"${S.month >= end.slice(0, 7) ? " disabled" : ""}>${IC.right}</button>` : "";
+  return `<section class="cal" aria-label="Kalender">
+    <div class="cal-head"><span class="cal-month">${esc(dateFmt(shown + "-01", { month: "long", year: "numeric" }))}</span><div class="cal-nav">${S.day ? `<button class="textbtn" data-day="0">Heute</button>` : ""}${nav}<button class="textbtn" data-month-toggle aria-expanded="${open}">${open ? "Woche" : "Monat"}</button></div></div>
+    ${body}
+  </section>`;
 }
 function dayTasks(d) {
   const isToday = d === today();
@@ -687,86 +698,106 @@ function updateBadge() {
 }
 function taskItem(p, o) {
   const meta = o.meta ? o.meta(p) : esc(str(p.room, 60));
-  return `<li class="task" data-open="${esc(p.id)}" tabindex="0">${thumb(p)}<div class="task-main"><span class="task-name">${esc(nm(p))}</span>${meta ? `<span class="task-meta">${meta}</span>` : ""}</div><div class="task-acts">${o.acts ? o.acts(p) : ""}</div></li>`;
+  return `<li class="task" data-open="${esc(p.id)}" tabindex="0">${thumb(p)}<div class="task-main"><span class="task-name">${esc(nm(p))}</span>${meta ? `<span class="task-meta">${meta}</span>` : ""}</div>${o.acts ? `<div class="task-acts">${o.acts(p)}</div>` : ""}</li>`;
+}
+function tickBtn(p, kind, done) {
+  return `<button class="tick ${kind}" data-${kind}="${esc(p.id)}" aria-label="${esc(nm(p))} ${done}" title="${esc(done)}">${IC.check}</button>`;
+}
+/* Waagrechte Reihe mit den Zeichnungen, je mit einer Aktion darunter */
+function plates(key, ps, act) {
+  return `<ul class="plates hscroll" data-keep="${key}">${ps.map(p => `<li class="plate">${act(p, `${thumb(p, "plate-img")}<span class="plate-name">${esc(nm(p))}</span>`)}</li>`).join("")}</ul>`;
 }
 function taskCard(kind, title, sub, plants, o = {}) {
   if (!plants.length) return "";
   const groups = new Map();
   plants.forEach(p => { const r = str(p.room, 60) || "Ohne Raum"; if (!groups.has(r)) groups.set(r, []); groups.get(r).push(p); });
-  const multi = groups.size > 1;
-  const body = [...groups].map(([r, ps]) => `${multi ? `<p class="task-room">${esc(r)}</p>` : ""}<ul class="task-list">${ps.map(p => taskItem(p, o)).join("")}</ul>`).join("");
-  return `<section class="task-card" aria-label="${esc(title)}"><div class="task-head"><span class="task-ic ic-${kind}" aria-hidden="true">${IC[kind]}</span><div class="task-title"><b>${esc(title)}</b>${sub ? `<span>${sub}</span>` : ""}</div><span class="count">${plants.length}</span></div>${body}${o.footer ? `<div class="task-foot">${o.footer}</div>` : ""}</section>`;
+  const body = [...groups].map(([r, ps]) => `<div class="task-room"><h3>${esc(r)}</h3>${o.room && groups.size > 1 && ps.length > 1 ? o.room(r, ps) : ""}</div><ul class="task-list">${ps.map(p => taskItem(p, o)).join("")}</ul>`).join("");
+  return `<section class="tasks t-${kind}"><div class="task-head"><span class="task-ic" aria-hidden="true">${IC[kind]}</span><h2>${esc(title)}<span class="count">${plants.length}</span></h2>${sub ? `<p class="task-sub">${sub}</p>` : ""}</div><div class="surface">${body}</div>${o.footer || ""}</section>`;
+}
+/* Was heute schon abgehakt ist, damit man den Fortschritt sieht */
+function doneToday() {
+  const t = today(), out = [];
+  S.plants.forEach(p => logOf(p).forEach(e => { if (e.d === t && ["water", "fert", "repot", "potted"].includes(e.type)) out.push({ p, e }); }));
+  return out.sort((a, b) => String(b.e.t).localeCompare(String(a.e.t)));
+}
+function taskText(k) {
+  return [k.water.length ? `${plural(k.water.length, "Pflanze", "Pflanzen")} giessen` : "", k.fert.length ? `${k.fert.length} düngen` : "", k.repot.length ? `${k.repot.length} umtopfen` : ""].filter(Boolean);
 }
 function renderToday() {
   const t = today();
   const head = kicker(dateFmt(t, { weekday: "long", day: "numeric", month: "long" }));
-  if (!S.plants.length) return `<header>${head}<h1 class="headline">Willkommen im <em>Pflanzenzimmer</em>.</h1></header>` + emptyState();
+  if (!S.plants.length) return `<header>${head}<h1 class="headline">Willkommen im Pflanzenzimmer</h1></header>` + emptyState();
   const isToday = S.day === 0, d = addDays(t, S.day), W = S.canWrite && isToday;
-  const { water, fert, repot } = dayTasks(d);
-  const photo = isToday && canPhotoCheck() ? S.plants.filter(p => (photoDueIn(p) ?? 1) <= 0).sort(byRoom).slice(0, 6) : [];
-  const sick = isToday ? S.plants.filter(p => { const h = clampInt(p.health, 0, 5, 0); return h && h <= 2 && !photo.includes(p); }).sort(byRoom) : [];
-  const parts = [water.length ? `${plural(water.length, "Pflanze", "Pflanzen")} giessen` : "", fert.length ? `${fert.length} düngen` : "", repot.length ? `${repot.length} umtopfen` : "", photo.length ? `${photo.length} fotografieren` : ""].filter(Boolean);
-  const n = water.length + fert.length + repot.length + photo.length;
+  const k = dayTasks(d), { water, fert, repot } = k;
+  const photo = isToday && canPhotoCheck() ? photoQueue() : [];
+  const sick = isToday ? S.plants.filter(p => { const h = clampInt(p.health, 0, 5, 0); return h && h <= 2; }).sort(byRoom) : [];
+  const parts = taskText(k), n = water.length + fert.length + repot.length;
+  const late = isToday ? water.filter(p => dueIn(p) < 0).length : 0;
+  const done = isToday ? doneToday() : [];
   let h = "";
   if (isToday) {
-    const title = n ? `Heute: <em>${plural(n, "Aufgabe", "Aufgaben")}</em>.` : `Heute ist <em>alles erledigt</em>.`;
-    let lede = parts.join(", ");
+    let lede = [parts.slice(1).join(", "), late ? `${late} davon überfällig` : ""].filter(Boolean).join(" · ");
+    if (parts.length > 1 && late) lede = `Dazu ${parts.slice(1).join(", ")} · ${late} überfällig`;
+    else if (parts.length > 1) lede = `Dazu ${parts.slice(1).join(", ")}`;
     if (!n) {
-      const next = [...Array(CAL_DAYS - 1)].map((_, i) => addDays(t, i + 1)).find(x => { const k = dayTasks(x); return k.water.length || k.fert.length || k.repot.length; });
-      if (next) { const k = dayTasks(next); lede = `Als Nächstes ${dayLabel(next) === "Morgen" ? "morgen" : `am ${dayLabel(next)}`}: ${[k.water.length ? `${plural(k.water.length, "Pflanze", "Pflanzen")} giessen` : "", k.fert.length ? `${k.fert.length} düngen` : "", k.repot.length ? `${k.repot.length} umtopfen` : ""].filter(Boolean).join(", ")}.`; }
+      const next = [...Array(CAL_DAYS - 1)].map((_, i) => addDays(t, i + 1)).find(x => taskText(dayTasks(x)).length);
+      if (next) lede = `Als Nächstes ${dayLabel(next) === "Morgen" ? "morgen" : `am ${dayLabel(next)}`}: ${taskText(dayTasks(next)).join(", ")}.`;
     }
-    h += `<header>${head}<h1 class="headline">${title}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ""}</header>`;
+    const total = n + done.length;
+    h += `<header>${head}<h1 class="headline">${n ? esc(parts[0]) : done.length ? "Alles erledigt" : "Heute ist nichts zu tun"}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ""}
+      ${done.length && n ? `<div class="day-progress"><div class="progress" role="progressbar" aria-label="Heute erledigt" aria-valuenow="${done.length}" aria-valuemin="0" aria-valuemax="${total}"><i style="width:${Math.round(100 * done.length / total)}%"></i></div><span>${done.length} von ${total}</span></div>` : ""}</header>`;
   } else {
-    h += `<header>${kicker("Vorschau")}<h1 class="headline">${esc(dayLabel(d))}: <em>${n ? plural(n, "Aufgabe", "Aufgaben") : "frei"}</em>.</h1>${parts.length ? `<p class="lede">${esc(parts.join(", "))}. Vorschau, falls bis dahin nach Plan gepflegt wird.</p>` : ""}</header>`;
+    h += `<header>${kicker("Vorschau")}<h1 class="headline">${esc(dayLabel(d))}</h1><p class="lede">${n ? `${esc(parts.join(", "))}, falls bis dahin alles nach Plan läuft.` : "An diesem Tag ist nichts geplant."}</p></header>`;
   }
   h += calendar();
-  let cards = "";
-  const late = water.filter(p => dueIn(p) < 0).length;
-  cards += taskCard("water", "Giessen", isToday && late ? `${late} davon überfällig` : "Nach Raum sortiert", water, {
-    meta: p => [inWater(p) ? "Ableger im Wasser: Wasser wechseln" : `Menge ${esc(String(p.amount || "Mittel").toLowerCase())}`, isToday && dueIn(p) < 0 ? `<span class="late">${esc(dueText(dueIn(p)))}</span>` : ""].filter(Boolean).join(" · "),
-    acts: W ? p => `<button class="linkish" data-snooze="${esc(p.id)}">noch feucht</button><button class="check" data-water="${esc(p.id)}" aria-label="${esc(nm(p))} gegossen" title="Gegossen">${IC.check}</button>` : null,
+  h += taskCard("water", "Giessen", "", water, {
+    meta: p => [inWater(p) ? "Ableger: Wasser wechseln" : esc(amountText(p)), isToday && dueIn(p) < 0 ? `<span class="late line">${esc(dueText(dueIn(p)))}</span>` : ""].join(""),
+    acts: W ? p => `<button class="later" data-snooze="${esc(p.id)}" aria-label="${esc(nm(p))}: Erde noch feucht, später giessen">Später</button>${tickBtn(p, "water", "gegossen")}` : null,
+    room: W ? r => `<button class="textbtn" data-water-room="${esc(r)}" aria-label="Alle fälligen Pflanzen in ${esc(r)} abhaken">Alle abhaken</button>` : null,
     footer: W && water.length > 1 ? `<button class="btn water block" data-water-all>Alle ${water.length} gegossen</button>` : ""
   });
-  cards += taskCard("fert", "Düngen", isToday ? "Dünger ins Giesswasser" : "", fert, {
+  h += taskCard("fert", "Düngen", isToday ? "Dünger ins Giesswasser geben" : "", fert, {
     meta: p => esc(`alle ${clampInt(p.fertilizeDays, 0, 365, 0)} Tage`),
-    acts: W ? p => `<button class="check fert" data-fert="${esc(p.id)}" aria-label="${esc(nm(p))} gedüngt" title="Gedüngt">${IC.check}</button>` : null,
+    acts: W ? p => tickBtn(p, "fert", "gedüngt") : null,
     footer: W && fert.length > 1 ? `<button class="btn block" data-fert-all>Alle ${fert.length} gedüngt</button>` : ""
   });
-  cards += taskCard("repot", "Umtopfen", isToday ? "Frühling und Sommer sind die beste Zeit" : "", repot, {
+  h += taskCard("repot", "Umtopfen", isToday ? "Frühling und Sommer sind die beste Zeit" : "", repot, {
     meta: p => esc(validYmd(p.lastRepotted) ? `Zuletzt umgetopft ${fmtDate(p.lastRepotted)}` : `Seit ${fmtDate(str(p.createdAt, 10))} in der Sammlung`),
-    acts: W ? p => `<button class="linkish" data-repot-later="${esc(p.id)}">später</button><button class="check fert" data-repot="${esc(p.id)}" aria-label="${esc(nm(p))} umgetopft" title="Umgetopft">${IC.check}</button>` : null
+    acts: W ? p => `<button class="later" data-repot-later="${esc(p.id)}" aria-label="${esc(nm(p))}: Umtopfen verschieben">Später</button>${tickBtn(p, "repot", "umgetopft")}` : null
   });
-  cards += taskCard("photo", "Foto-Check", "Ganze Pflanze bei Tageslicht. Claude vergleicht mit dem letzten Foto.", photo, {
-    meta: p => { const last = lastPhoto(p); return esc(last && validYmd(last.d) ? `Letztes Foto ${ago(last.d)}` : "Noch kein Zustandsfoto"); },
-    acts: p => `<input id="pcq-${esc(p.id)}" class="vh" type="file" accept="image/*" capture="environment" data-photocheck="${esc(p.id)}"><label class="btn sm" for="pcq-${esc(p.id)}">${CAM_ICON}Foto</label>`
-  });
-  cards += taskCard("crit", "Braucht Aufmerksamkeit", "Zuletzt als schwach eingeschätzt", sick, {
-    meta: p => esc(HEALTH[clampInt(p.health, 1, 5, 3)]),
+  h += taskCard("crit", "Braucht Aufmerksamkeit", "", sick, {
+    meta: p => `<span class="late">Zustand: ${esc(HEALTH[clampInt(p.health, 1, 5, 3)].toLowerCase())}</span>`,
     acts: S.sample ? p => `<button class="btn sm" data-doctor="${esc(p.id)}">Doktor</button>` : null
   });
-  h += cards ? `<div class="tasks">${cards}</div>` : `<section class="calm"><p><strong>${isToday ? "Heute nichts zu tun." : "An diesem Tag ist nichts geplant."}</strong> ${isToday ? "Schau dir im Kalender die nächsten Tage an." : ""}</p></section>`;
+  if (photo.length) h += `<section class="tasks"><div class="task-head"><span class="task-ic" aria-hidden="true">${IC.photo}</span><h2>Foto-Check<span class="count">${photo.length}</span></h2><p class="task-sub">Wenn du gerade Tageslicht hast. Der Pflanzendoktor vergleicht mit dem letzten Foto.</p></div>
+    ${plates("photo", photo, (p, inner) => `<input id="pcq-${esc(p.id)}" class="vh" type="file" accept="image/*" capture="environment" data-photocheck="${esc(p.id)}" aria-label="${esc(nm(p))} fotografieren"><label for="pcq-${esc(p.id)}">${inner}<span class="plate-act">${CAM_ICON}Foto</span></label>`)}</section>`;
+  if (done.length) h += `<details class="done"${S.open.has("done") ? " open" : ""} data-group="done"><summary>Heute erledigt<span class="count">${done.length}</span></summary><ul class="task-list">${done.map(({ p, e }) => `<li class="task is-done" data-open="${esc(p.id)}" tabindex="0">${thumb(p)}<div class="task-main"><span class="task-name">${esc(nm(p))}</span><span class="task-meta">${esc(EV[e.type])} um ${esc(timeOf(e.t))}, ${esc(who(e.by))}</span></div><span class="done-mark" aria-hidden="true">${IC.check}</span></li>`).join("")}</ul></details>`;
   return h;
 }
 function card(p) {
-  return `<button class="card" data-open="${esc(p.id)}"><span class="card-photo">${thumb(p, "card-img")}${hbar(p)}</span><span class="card-body"><span class="card-name">${esc(nm(p))}</span>${p.species ? `<span class="sp">${esc(str(p.species, 80))}</span>` : ""}<span class="chips">${dueChip(dueIn(p))}${healthChip(p.health)}</span></span></button>`;
+  const d = dueIn(p), h = clampInt(p.health, 0, 5, 0);
+  return `<button class="card" data-open="${esc(p.id)}"><span class="card-photo">${thumb(p, "card-img")}${h && h <= 2 ? `<span class="chip c-crit">${HEALTH[h]}</span>` : ""}</span>${hbar(p)}<span class="card-body"><span class="card-name">${esc(nm(p))}</span>${p.species ? `<span class="sp">${esc(str(p.species, 80))}</span>` : ""}<span class="card-due${d < 0 ? " late" : d === 0 ? " now" : ""}">${d <= 0 ? (d === 0 ? "Heute giessen" : esc(dueText(d))) : `Giessen ${esc(dueText(d))}`}</span></span></button>`;
 }
 function renderPlants() {
   const head = kicker("Sammlung");
-  if (!S.plants.length) return `<header>${head}<h1 class="headline">Noch keine Pflanzen.</h1></header>` + emptyState();
+  if (!S.plants.length) return `<header>${head}<h1 class="headline">Noch keine Pflanzen</h1></header>` + emptyState();
   const rooms = [...new Set(S.plants.map(p => str(p.room, 60)).filter(Boolean))].sort((a, b) => a.localeCompare(b, "de"));
   if (S.filter.room && !rooms.includes(S.filter.room)) S.filter.room = "";
   const q = S.filter.q.toLowerCase();
   const shown = S.plants.filter(p => (!S.filter.room || str(p.room, 60) === S.filter.room) &&
     (!q || [p.name, p.species, p.room].some(v => str(v, 100).toLowerCase().includes(q))));
+  const sort = S.filter.sort;
+  let h = `<header>${head}<div class="head-row"><h1 class="headline">${plural(S.plants.length, "Pflanze", "Pflanzen")}</h1>${S.canWrite ? `<button class="btn primary has-icon" data-add><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Hinzufügen</button>` : ""}</div></header>`;
+  h += `<div class="toolbar">
+    <label class="search"><span class="vh">Pflanzen suchen</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="search" type="search" placeholder="Name, Art oder Raum" value="${esc(S.filter.q)}" autocomplete="off"></label>
+    ${rooms.length > 1 ? `<div class="pills hscroll" data-keep="rooms" role="group" aria-label="Nach Raum filtern"><button class="pill" data-room="" aria-pressed="${!S.filter.room}">Alle Räume</button>${rooms.map(r => `<button class="pill" data-room="${esc(r)}" aria-pressed="${S.filter.room === r}">${esc(r)}</button>`).join("")}</div>` : ""}
+    <div class="sortbar"><span class="muted small">${shown.length === S.plants.length ? "Sortiert nach" : `${shown.length} von ${S.plants.length}, sortiert nach`}</span><div class="segbar" role="group" aria-label="Sortieren">${[["room", "Raum"], ["due", "Giessen"], ["name", "Name"]].map(([v, l]) => `<button data-sort="${v}" aria-pressed="${sort === v}">${l}</button>`).join("")}</div></div>
+  </div>` + sketchPanel();
+  if (!shown.length) return h + `<section class="calm"><p>Keine Pflanze passt zu dieser Suche.</p><button class="btn sm" data-clear-filter>Alle Pflanzen zeigen</button></section>`;
+  if (sort !== "room") return h + `<div class="grid">${shown.sort(sort === "due" ? (x, y) => dueIn(x) - dueIn(y) || byName(x, y) : byName).map(card).join("")}</div>`;
   const groups = {};
   shown.forEach(p => { const r = str(p.room, 60) || "Ohne Raum"; (groups[r] = groups[r] || []).push(p); });
   const order = Object.keys(groups).sort((a, b) => a === "Ohne Raum" ? 1 : b === "Ohne Raum" ? -1 : a.localeCompare(b, "de"));
-  let h = `<header>${head}<div class="head-row"><h1 class="headline"><em class="ok">${S.plants.length}</em> ${S.plants.length === 1 ? "Pflanze" : "Pflanzen"} in ${plural(rooms.length || 1, "Raum", "Räumen")}.</h1>${S.canWrite ? `<button class="add-btn" data-add aria-label="Pflanzen hinzufügen" title="Pflanzen hinzufügen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>` : ""}</div></header>`;
-  h += `<div class="toolbar">
-    <label class="search"><span class="muted small" style="position:absolute;width:1px;height:1px;overflow:hidden">Pflanzen suchen</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="search" type="search" placeholder="Suchen nach Name, Art oder Raum" value="${esc(S.filter.q)}" autocomplete="off"></label>
-    ${rooms.length > 1 ? `<div class="pills hscroll" data-keep="rooms" role="group" aria-label="Nach Raum filtern"><button class="pill" data-room="" aria-pressed="${!S.filter.room}">Alle</button>${rooms.map(r => `<button class="pill" data-room="${esc(r)}" aria-pressed="${S.filter.room === r}">${esc(r)}</button>`).join("")}</div>` : ""}
-  </div>` + sketchPanel();
-  if (!shown.length) return h + `<section class="calm"><p>Keine Pflanze passt zu dieser Suche.</p></section>`;
   return h + order.map(r => section(r, groups[r].length, `<div class="grid">${groups[r].sort(byName).map(card).join("")}</div>`)).join("");
 }
 function finderPrompt(f) {
@@ -799,12 +830,12 @@ function finderHtml(f) {
     <p class="sug-name">${esc(x.name)}</p>${x.species ? `<p class="sp">${esc(x.species)}</p>` : ""}
     <div class="chips">${x.difficulty ? `<span class="chip ${x.difficulty === "leicht" ? "c-ok" : x.difficulty === "mittel" ? "c-mute" : "c-dry"}">${esc(x.difficulty)}</span>` : ""}<span class="chip ${x.petSafe ? "c-ok" : "c-mute"}">${x.petSafe ? "ungiftig für Tiere" : "nicht für Haustiere"}</span></div>
     ${x.why ? `<p>${esc(x.why)}</p>` : ""}${x.care ? `<p class="muted small">${esc(x.care)}</p>` : ""}
-    <div class="btn-row"><a class="btn sm" href="${feeySearch(x.name)}" target="_blank" rel="noopener noreferrer">Bei feey suchen ↗</a><button class="btn sm" data-guide-name="${i}">Anleitung</button>${S.canWrite ? `<button class="btn ghost sm" data-adopt="${i}">Zur Sammlung</button>` : ""}</div>
+    <div class="btn-row grow"><a class="btn sm" href="${feeySearch(x.name)}" target="_blank" rel="noopener noreferrer">Bei feey ↗</a><button class="btn sm" data-guide-name="${i}">Anleitung</button>${S.canWrite ? `<button class="btn sm" data-adopt="${i}">Hinzufügen</button>` : ""}</div>
   </div>`).join("")}</div>`;
 }
 function renderNew() {
   const f = S.finder;
-  let h = `<header>${kicker("Neue Pflanzen")}<h1 class="headline">Eine <em>neue Pflanze</em> anschaffen.</h1><p class="lede">Claude schlägt Pflanzen vor, die zu deinem Standort passen, und erklärt, was nach dem Kauf zu tun ist: eingewöhnen, umtopfen und die richtige Erde.</p></header>`;
+  let h = `<header>${kicker("Anschaffen und eingewöhnen")}<h1 class="headline">Neue Pflanze</h1><p class="lede">Finde eine, die zu deinem Standort passt, oder lass dir nach dem Kauf Eingewöhnen, Umtopfen und Erde erklären.</p></header>`;
   if (!S.sample) return h + `<section class="panel"><p>Für Vorschläge und Anleitungen braucht die App den KI-Zugang. Richte ihn im Profil (oben rechts) unter «KI-Zugang» ein.</p><div class="btn-row"><a class="btn" href="https://feey.ch/collections/bestseller" target="_blank" rel="noopener noreferrer">Beliebte Pflanzen bei feey ↗</a></div></section>`;
   const opt = (arr, v) => arr.map(o => `<option${o === v ? " selected" : ""}>${esc(o)}</option>`).join("");
   h += `<section class="panel">
@@ -813,11 +844,11 @@ function renderNew() {
       <div class="field"><label for="n-light">Licht am Standort</label><select id="n-light">${opt(LIGHT, f.light)}</select></div>
       <div class="field"><label for="n-effort">Pflegeaufwand</label><select id="n-effort">${opt(["Möglichst wenig", "Normal", "Darf aufwendig sein"], f.effort)}</select></div>
       <div class="field"><label for="n-size">Grösse</label><select id="n-size">${opt(["Klein (Regal, Fensterbank)", "Mittel (Tisch, Kommode)", "Gross (am Boden)"], f.size)}</select></div>
-      <div class="field"><label for="n-room">Raum (optional)</label><input id="n-room" list="n-rooms" maxlength="60" value="${esc(f.room)}" autocomplete="off"><datalist id="n-rooms">${roomList().map(r => `<option value="${esc(r)}"></option>`).join("")}</datalist></div>
+      <div class="field"><label for="n-room">Raum</label><input id="n-room" list="n-rooms" maxlength="60" value="${esc(f.room)}" autocomplete="off"><datalist id="n-rooms">${roomList().map(r => `<option value="${esc(r)}"></option>`).join("")}</datalist></div>
     </div>
-    <div class="field"><label for="n-wish">Wünsche (optional)</label><input id="n-wish" maxlength="160" value="${esc(f.wish)}" placeholder="z. B. hängend, grosse Blätter, blühend" autocomplete="off"></div>
+    <div class="field"><label for="n-wish">Wünsche</label><input id="n-wish" maxlength="160" value="${esc(f.wish)}" placeholder="z. B. hängend, grosse Blätter, blühend" autocomplete="off"></div>
     <label class="inline"><input type="checkbox" id="n-pets"${f.pets ? " checked" : ""}> Ungiftig für Katzen und Hunde</label>
-    <button class="btn primary" data-find${f.busy ? " disabled" : ""}>${f.result ? "Neue Vorschläge holen" : "Vorschläge holen"}</button>
+    <button class="btn primary block" data-find${f.busy ? " disabled" : ""}>${f.result ? "Neue Vorschläge holen" : "Vorschläge holen"}</button>
     <div id="n-out" aria-live="polite">${finderHtml(f)}</div>
   </section>
   <section class="panel">
@@ -828,7 +859,7 @@ function renderNew() {
     <div class="field"><label for="n-have">Name der Pflanze</label><input id="n-have" maxlength="60" value="${esc(f.have)}" placeholder="z. B. Calathea orbifolia" autocomplete="off"></div>
     <div class="btn-row"><button class="btn" data-have>Anleitung zeigen</button></div>
   </section>`;
-  if (S.plants.length) h += section("Umtopfen und Erde für deine Pflanzen", null, `<div class="pills pills-wrap">${[...S.plants].sort(byName).map(p => `<button class="pill" data-guide="${esc(p.id)}">${esc(nm(p))}</button>`).join("")}</div>`);
+  if (S.plants.length) h += section("Umtopfen und Erde", null, `<p class="muted sec-sub">Anleitung für eine Pflanze aus deiner Sammlung.</p>${plates("guide", [...S.plants].sort(byName), (p, inner) => `<button data-guide="${esc(p.id)}">${inner}</button>`)}`);
   return h;
 }
 function guidePrompt(x) {
@@ -923,7 +954,7 @@ function planText() {
 }
 function renderPlan() {
   const head = kicker("Für die Vertretung");
-  let h = `<header>${head}<h1 class="headline">Ferien<em class="ok">plan</em>.</h1><p class="lede">Wähle den Zeitraum. Die Vertretung sieht dann pro Tag, was dran ist. Du kannst den Plan auch als Text kopieren und per Nachricht schicken.</p></header>`;
+  let h = `<header>${head}<h1 class="headline">Ferienplan</h1><p class="lede">Wähl den Zeitraum und schick deiner Vertretung, was an welchem Tag zu giessen ist.</p></header>`;
   if (!S.plants.length) return h + emptyState();
   const { from, to } = planRange();
   const map = planDays();
@@ -934,22 +965,25 @@ function renderPlan() {
       <div class="field"><label for="plan-to">Bis</label><input id="plan-to" type="date" min="${from}" value="${to}"></div>
     </div>
     <p class="muted small">${plural(total, "Giessgang", "Giessgänge")} in ${plural(diffDays(from, to) + 1, "Tag", "Tagen")}. Höchstens 6 Wochen.</p>
-    <button class="btn primary" data-copy-plan>Plan als Text kopieren</button>
+    <div class="btn-row grow">${navigator.share ? `<button class="btn primary" data-share-plan>Plan teilen</button>` : ""}<button class="btn${navigator.share ? "" : " primary"}" data-copy-plan>Text kopieren</button></div>
     <textarea id="plan-text" class="plan-text" readonly hidden aria-label="Plan als Text"></textarea>
   </div>`;
   let days = "";
   map.forEach((ps, d) => {
     if (!ps.length) return;
-    days += `<section class="plan-day"><h2>${esc(dateFmt(d, { weekday: "long", day: "numeric", month: "long" }))}<span class="count">${ps.length}</span></h2><ul class="rows">${ps.map(p => row(p, { chip: `<span class="chip c-water">${esc(p.amount || "Mittel")}</span>`, note: true })).join("")}</ul></section>`;
+    days += `<section class="plan-day"><h2>${esc(dateFmt(d, { weekday: "long", day: "numeric", month: "long" }))}</h2><ul class="task-list surface">${ps.map(p => taskItem(p, { meta: x => esc([str(x.room, 60), inWater(x) ? "Wasser wechseln" : amountText(x)].filter(Boolean).join(" · ")) })).join("")}</ul></section>`;
   });
-  return h + (days ? `<div>${days}</div>` : `<section class="calm"><p>In diesem Zeitraum ist nichts zu giessen.</p></section>`);
+  if (!days) return h + `<section class="calm"><p>In diesem Zeitraum ist nichts zu giessen.</p></section>`;
+  const inPlan = new Set([...map.values()].flat().map(p => p.id));
+  const notes = S.plants.filter(p => p.careNote && inPlan.has(p.id)).sort(byName);
+  return h + days + (notes.length ? section("Hinweise zu den Pflanzen", null, `<dl class="notes surface">${notes.map(p => `<div><dt>${esc(nm(p))}</dt><dd>${esc(str(p.careNote, 300))}</dd></div>`).join("")}</dl>`) : "");
 }
 function renderHistory() {
-  const head = kicker("Was du gemacht hast");
+  const head = kicker("Wer was wann gemacht hat");
   const all = [];
   S.plants.forEach(p => logOf(p).forEach(e => all.push({ e, p })));
   all.sort((a, b) => String(b.e.t).localeCompare(String(a.e.t)));
-  let h = `<header>${head}<h1 class="headline">Verlauf.</h1></header>`;
+  let h = `<header>${head}<h1 class="headline">Verlauf</h1></header>`;
   if (!all.length) return h + `<section class="panel"><p>Sobald du giesst, düngst oder einen Check-in machst, erscheint es hier, mit Uhrzeit.</p></section>`;
   const cut = addDays(today(), -30);
   const recent = all.filter(x => validYmd(x.e.d) && x.e.d >= cut);
@@ -960,24 +994,38 @@ function renderHistory() {
   const people = {};
   waters.forEach(x => { const k = typeof x.e.by === "string" ? x.e.by : "?"; people[k] = (people[k] || 0) + 1; });
   h += `<section class="stats" aria-label="Letzte 30 Tage">
-    <div class="stat"><b>${waters.length}</b><span>Mal gegossen</span></div>
+    <div class="stat"><b>${waters.length}</b><span>gegossen</span></div>
     <div class="stat"><b>${onTime}</b><span>pünktlich</span></div>
     <div class="stat"><b>${checks}</b><span>Check-ins</span></div>
   </section>`;
   const ppl = Object.entries(people).sort((a, b) => b[1] - a[1]);
   if (ppl.length > 1) h += `<div class="people">${ppl.map(([id, c]) => `<span class="chip c-water">${esc(id === "?" ? "Unbekannt" : who(id))}: ${c}×</span>`).join("")}</div>`;
-  h += `<p class="muted small" style="margin-top:-12px">Letzte 30 Tage. Pünktlich heisst: höchstens einen Tag zu spät.</p>`;
+  h += `<p class="muted small under-stats">Letzte 30 Tage. Pünktlich heisst höchstens einen Tag zu spät.</p>`;
   const byDay = new Map();
-  all.slice(0, 80).forEach(x => { const k = validYmd(x.e.d) ? x.e.d : "?"; if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(x); });
-  return h + [...byDay].map(([d, xs]) => section(dayLabel(d), xs.length, `<ul class="rows">${xs.map(({ e, p }) => {
-    const type = EV[e.type] ? e.type : "x";
-    const hl = PHOTO_TYPES.includes(e.type) && e.health ? ` · ${HEALTH[clampInt(e.health, 1, 5, 3)]}` : "";
-    const extra = (e.type === "skip" && e.days ? ` · ${plural(clampInt(e.days, 1, 14, 1), "Tag", "Tage")}` : "") + (TREND[e.trend] ? ` · ${TREND[e.trend]}` : "");
-    return `<li class="row simple" data-open="${esc(p.id)}" tabindex="0">${tube(p)}${thumb(p)}<div class="row-main"><span class="row-name">${esc(EV[e.type] || "Eintrag")} · ${esc(nm(p))}</span><span class="row-meta">${esc(who(e.by))}, ${esc(timeOf(e.t))}${hl}${extra}</span>${e.note ? `<span class="row-note">${esc(str(e.note, 300))}</span>` : ""}</div><span class="dot ${type}" aria-hidden="true"></span></li>`;
-  }).join("")}</ul>`)).join("");
+  all.slice(0, S.histMax).forEach(x => { const k = validYmd(x.e.d) ? x.e.d : "?"; if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(x); });
+  const item = ({ e, p }) => {
+    const hl = PHOTO_TYPES.includes(e.type) && e.health ? `Zustand ${HEALTH[clampInt(e.health, 1, 5, 3)].toLowerCase()}` : "";
+    const extra = e.type === "skip" && e.days ? `um ${plural(clampInt(e.days, 1, 14, 1), "Tag", "Tage")}` : "";
+    return `<li class="ev" data-open="${esc(p.id)}" tabindex="0"><span class="ev-ic e-${EV_IC[e.type] || "photo"}" aria-hidden="true">${IC[EV_IC[e.type]] || IC.photo}</span><div class="task-main"><span class="task-name">${esc(nm(p))}</span><span class="task-meta">${esc([EV[e.type] || "Eintrag", extra, hl, TREND[e.trend]].filter(Boolean).join(" · "))}</span>${e.note ? `<span class="ev-note">${esc(str(e.note, 300))}</span>` : ""}</div><span class="ev-who">${esc(timeOf(e.t))}<br>${esc(who(e.by))}</span></li>`;
+  };
+  /* Drei und mehr gleiche Handgriffe derselben Person an einem Tag zusammenfassen */
+  const dayRows = (d, xs) => {
+    const groups = new Map();
+    xs.forEach(x => { const k = EV_DONE[x.e.type] && !x.e.note ? `${x.e.type}|${x.e.by}` : x.e.t + x.p.id; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); });
+    return [...groups].map(([k, g]) => {
+      if (g.length < 3) return g.map(item).join("");
+      const e = g[0].e, key = `h-${d}-${k}`;
+      return `<li><details class="ev-group" data-group="${esc(key)}"${S.open.has(key) ? " open" : ""}><summary class="ev"><span class="ev-ic e-${EV_IC[e.type]}" aria-hidden="true">${IC[EV_IC[e.type]]}</span><div class="task-main"><span class="task-name">${g.length} Pflanzen ${EV_DONE[e.type]}</span><span class="task-meta names">${esc(g.map(x => nm(x.p)).join(", "))}</span></div><span class="ev-who">${esc(timeOf(e.t))}<br>${esc(who(e.by))}</span></summary><ul class="ev-list">${g.map(item).join("")}</ul></details></li>`;
+    }).join("");
+  };
+  return h + [...byDay].map(([d, xs]) => section(dayLabel(d), null, `<ul class="ev-list surface">${dayRows(d, xs)}</ul>`)).join("") + (all.length > S.histMax ? `<button class="btn block" data-hist-more>Ältere Einträge zeigen</button>` : "");
 }
 
 /* ---------- Profil: Erinnerungen, Pflege, Haushalt, KI-Zugang und Kosten, Konto, Sicherung ---------- */
+/* Aufklappbare Gruppe im Profil: zugeklappt zeigt sie den Stand in einer Zeile */
+function group(id, title, status, body) {
+  return `<details class="group" id="${id}" data-group="p-${id}"${S.open.has("p-" + id) ? " open" : ""}><summary><h2>${esc(title)}</h2><span class="group-status">${esc(status)}</span></summary><div class="group-body">${body}</div></details>`;
+}
 const FEATURE_LABEL = { sketch: "Skizzen", doctor: "Pflanzendoktor", photocheck: "Foto-Checks", compare: "Fotovergleiche", scan: "Foto-Erkennung", profile: "Pflegevorschläge", finder: "Pflanzenfinder", guide: "Anleitungen", other: "Anderes" };
 const usd = v => (v > 0 && v < 0.01 ? "unter $0.01" : `$${v.toFixed(2)}`);
 const mb = b => (b < 1e6 ? `${Math.max(1, Math.round(b / 1e3))} KB` : `${(b / 1e6).toFixed(b < 1e7 ? 1 : 0)} MB`);
@@ -985,13 +1033,13 @@ function monthName(ym) { return validYmd(ym + "-01") ? dateFmt(ym + "-01", { mon
 
 function renderProfile() {
   const me = window.PP.me;
-  if (!me) return `<header>${kicker("Profil")}<h1 class="headline">Profil.</h1></header><section class="panel"><p>Du bist nicht angemeldet.</p></section>`;
+  if (!me) return `<header>${kicker("Profil")}<h1 class="headline">Profil</h1></header><section class="panel"><p>Du bist nicht angemeldet.</p></section>`;
   if (!S.push.checked) pushCheck();
   if (S.usage === null && !S.usageBusy) loadUsage();
   const A = S.acct;
-  return `<header>${kicker("Profil")}<h1 class="headline">Hallo <em>${esc(me.user.name)}</em>.</h1><p class="lede">Haushalt «${esc(me.household.name)}» mit ${plural(S.plants.length, "Pflanze", "Pflanzen")}.</p></header>
+  return `<header>${kicker("Profil")}<h1 class="headline">Hallo ${esc(me.user.name)}</h1><p class="lede">Haushalt «${esc(me.household.name)}» mit ${plural(S.plants.length, "Pflanze", "Pflanzen")}.</p></header>
     ${A.err ? `<p class="banner err-banner" role="alert">${esc(A.err)}</p>` : ""}
-    ${remindersPanel()}${carePanel()}${householdPanel()}${aiPanel()}${accountPanel()}${dataPanel()}`;
+    <div class="groups surface">${remindersPanel()}${carePanel()}${householdPanel()}${aiPanel()}${accountPanel()}${dataPanel()}</div>`;
 }
 function remindersPanel() {
   const P = window.PP.push, st = S.push, busy = k => (st.busy === k ? " disabled" : "");
@@ -1012,25 +1060,25 @@ function remindersPanel() {
     body = `<p class="muted">Eine Nachricht am Morgen, zum Beispiel «3 Pflanzen giessen: Monstera, Ficus, Calathea». Jede Person schaltet das auf ihrem eigenen Gerät ein.</p>
       <div class="btn-row"><button class="btn primary sm" data-acct="push-on"${busy("push-on")}>${st.busy === "push-on" ? "Einen Moment …" : "Erinnerungen einschalten"}</button></div>`;
   }
-  return `<section class="panel" id="erinnerungen"><h2>Erinnerungen</h2>${body}${st.err ? `<p class="err" role="alert">${esc(st.err)}</p>` : ""}</section>`;
+  return group("erinnerungen", "Erinnerungen", !P.supported() ? "Nicht verfügbar" : P.permission() === "denied" ? "Blockiert" : !st.checked ? "" : st.on ? "Ein" : "Aus", `${body}${st.err ? `<p class="err" role="alert">${esc(st.err)}</p>` : ""}`);
 }
 function carePanel() {
   const on = S.settings.seasonal !== false;
   const cur = clampInt(S.settings.photoCheckDays, 0, 90, 14);
   const W = S.canWrite;
-  return `<section class="panel" id="pflege"><h2>Pflegeplan</h2>
+  return group("pflege", "Pflegeplan", on ? "Passt sich der Jahreszeit an" : "Ohne Jahreszeit", `
     <div><h3>An die Jahreszeit anpassen</h3>
       <p class="muted">Im Winter bleibt die Erde länger feucht. Die App verlängert die Giessintervalle dann um bis zu einen Drittel und pausiert das Düngen von November bis Februar. Im Frühling werden die Abstände wieder kürzer. Ein Intervall gilt immer für den Monat, in dem du es festgelegt hast.</p>
       <div class="pills" role="group" aria-label="Jahreszeit berücksichtigen"><button class="pill" data-acct="seasonal-on" aria-pressed="${on}"${W ? "" : " disabled"}>Ein</button><button class="pill" data-acct="seasonal-off" aria-pressed="${!on}"${W ? "" : " disabled"}>Aus</button></div></div>
     <div><h3>Lernt aus eurem Giessen</h3><p class="muted">Giesst ihr bei einer Pflanze regelmässig früher oder später als geplant, oder ist die Erde oft noch feucht, schlägt die App bei der Pflanze ein passenderes Intervall vor.</p></div>
     ${canPhotoCheck() ? `<div><h3>Foto-Check durch den Pflanzendoktor</h3><p class="muted">So oft fragt die App pro Pflanze nach einem Zustandsfoto. Schwache Pflanzen doppelt so oft.</p><div class="pills pills-wrap" role="group" aria-label="Foto-Check Häufigkeit">${[7, 14, 30, 0].map(v => `<button class="pill" data-photo-every="${v}" aria-pressed="${cur === v}">${v ? `alle ${v} Tage` : "aus"}</button>`).join("")}</div></div>` : ""}
-  </section>`;
+  `);
 }
 function householdPanel() {
   const me = window.PP.me, hh = me.household, A = S.acct, busy = k => (A.busy === k ? " disabled" : "");
   const solo = hh.members.length <= 1;
   const inviteUrl = A.invite ? `${location.origin}/#einladung=${A.invite.code}` : "";
-  return `<section class="panel" id="haushalt"><h2>Haushalt</h2>
+  return group("haushalt", "Haushalt", `${hh.name}, ${plural(hh.members.length, "Person", "Personen")}`, `
     ${A.nameEdit ? `<div class="field"><label for="hh-name">Name des Haushalts</label><input id="hh-name" data-keepval maxlength="60" value="${esc(hh.name)}"></div>
       <div class="btn-row"><button class="btn primary sm" data-acct="hh-name-save"${busy("hh-name-save")}>Speichern</button><button class="btn ghost sm" data-acct="hh-name-cancel">Abbrechen</button></div>`
     : `<p class="hh-name"><b>${esc(hh.name)}</b> <button class="btn ghost sm" data-acct="hh-name-edit">Umbenennen</button></p>`}
@@ -1046,7 +1094,7 @@ function householdPanel() {
       <div class="btn-row"><button class="btn sm" data-acct="join"${busy("join")}>Beitreten</button></div>
     </details>
     ${solo ? "" : `<div class="btn-row"><button class="btn danger sm" data-acct="leave"${busy("leave")}>${A.leave ? "Ja, Haushalt verlassen" : "Haushalt verlassen"}</button></div>${A.leave ? `<p class="muted small">Du startest dann mit einem leeren Haushalt. Die Pflanzen bleiben hier bei den anderen.</p>` : ""}`}
-  </section>`;
+  `);
 }
 function costHtml() {
   const u = S.usage;
@@ -1064,35 +1112,35 @@ function aiPanel() {
   const ai = window.PP.me.household.ai, A = S.acct, busy = k => (A.busy === k ? " disabled" : "");
   const keyForm = `<div class="field"><label for="key-in">Anthropic-API-Schlüssel</label><input id="key-in" data-keepval type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></div>
     <div class="btn-row"><button class="btn primary sm" data-acct="key-save"${busy("key-save")}>${A.busy === "key-save" ? "Wird geprüft …" : "Speichern"}</button>${ai ? `<button class="btn ghost sm" data-acct="key-cancel">Abbrechen</button>` : ""}</div>`;
-  return `<section class="panel" id="ki"><h2>KI-Zugang und Kosten</h2>
+  return group("ki", "KI-Zugang und Kosten", ai ? (S.usage && !S.usage.error ? `${usd(S.usage.current.usd)} im ${monthName(S.usage.month)}` : "Verbunden") : "Nicht eingerichtet", `
     ${ai && !A.keyEdit ? `<p><span class="chip c-ok">Verbunden</span> Schlüssel <code>${esc(ai.hint)}</code>${ai.by ? `, hinterlegt von ${esc(ai.by)}` : ""}.</p>
       <p class="muted">Skizzen, Pflanzendoktor, Foto-Erkennung und Pflanzenfinder laufen über dieses Anthropic-Konto. Die Kosten gehen dorthin, für alle im Haushalt.</p>
       <div class="btn-row"><button class="btn sm" data-acct="key-edit">Schlüssel ersetzen</button><button class="btn danger sm" data-acct="key-remove"${busy("key-remove")}>Entfernen</button></div>`
     : `<p class="muted">Jeder Haushalt bezahlt seine KI-Anfragen selbst. Erstelle auf <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">console.anthropic.com</a> einen API-Schlüssel, lade etwas Guthaben auf und trag den Schlüssel hier ein. Er wird verschlüsselt gespeichert und ist danach für niemanden mehr lesbar, auch nicht für dich.</p>${keyForm}`}
     ${costHtml()}
-  </section>`;
+  `);
 }
 function accountPanel() {
   const me = window.PP.me, A = S.acct, busy = k => (A.busy === k ? " disabled" : "");
-  return `<section class="panel" id="konto"><h2>Konto</h2>
+  return group("konto", "Konto", me.user.login, `
     <p>Angemeldet als <b>${esc(me.user.name)}</b> <span class="muted">(${esc(me.user.login)})</span></p>
     ${A.pwEdit ? `<div class="field"><label for="pw-old">Bisheriges Passwort</label><input id="pw-old" data-keepval type="password" autocomplete="current-password"></div>
       <div class="field"><label for="pw-new">Neues Passwort</label><input id="pw-new" data-keepval type="password" autocomplete="new-password" minlength="8"></div>
       <div class="btn-row"><button class="btn primary sm" data-acct="pw-save"${busy("pw-save")}>Passwort ändern</button><button class="btn ghost sm" data-acct="pw-cancel">Abbrechen</button></div>`
     : `<div class="btn-row"><button class="btn sm" data-acct="pw-edit">Passwort ändern</button><button class="btn sm" data-acct="logout">Abmelden</button></div>`}
-  </section>`;
+  `);
 }
 function dataPanel() {
   const A = S.acct, busy = k => (A.busy === k ? " disabled" : "");
   const legacyN = window.PP.legacy.done ? 0 : window.PP.legacy.count;
   const ph = S.usage && !S.usage.error ? S.usage.photos : null;
   const standalone = window.PP.push.standalone();
-  return `<section class="panel" id="daten"><h2>Daten</h2>
+  return group("daten", "Daten", "Sicherung und Import", `
     <div><h3>Sicherung</h3><p class="muted">Die Pflanzen sind auf dem Server gespeichert und auf allen Geräten im Haushalt gleich. Eine Sicherung als Datei schadet trotzdem nicht. Beim Einlesen bleiben Pflanzen, die es schon gibt, unverändert.</p>
       <div class="btn-row" style="margin-top:10px"><button class="btn" data-export>Sicherung herunterladen</button><input id="imp-file" class="vh" type="file" accept="application/json,.json"><label class="btn" for="imp-file">Sicherung einlesen</label>${legacyN ? `<button class="btn" data-acct="legacy"${busy("legacy")}>${legacyN === 1 ? "1 Pflanze" : legacyN + " Pflanzen"} aus diesem Browser übernehmen</button>` : ""}</div></div>
     ${ph && ph.count ? `<div><h3>Fotos</h3><p class="muted">${plural(ph.count, "Foto", "Fotos")} gespeichert, etwa ${mb(ph.bytes * 4 / 3)}.${ph.bytes * 4 / 3 > 150e6 ? " Der Gratis-Speicher wird langsam knapp. Lösche alte Fotos im Foto-Zeitstrahl einer Pflanze." : ""}</p></div>` : ""}
     ${standalone ? "" : `<div><h3>Auf den Homescreen</h3><p class="muted">iPhone: In Safari auf «Teilen» tippen, dann «Zum Home-Bildschirm». Android: Im Chrome-Menü «App installieren» wählen.</p></div>`}
-  </section>`;
+  `);
 }
 async function pushCheck() {
   const st = S.push, P = window.PP.push;
@@ -1136,10 +1184,12 @@ async function pushAction(act) {
 async function acctAction(act, btn) {
   const A = S.acct, P = window.PP, acc = P.account;
   const val = id => { const el = $("#" + id); return el ? el.value.trim() : ""; };
+  /* Die Meldung steht oben auf der Seite, also dorthin scrollen */
+  const fail = msg => { A.err = msg; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const run = async (fn, okMsg) => {
     A.busy = act; A.err = ""; render();
     try { const r = await fn(); A.busy = ""; if (okMsg) toast(typeof okMsg === "function" ? okMsg(r) : okMsg); render(); return r; }
-    catch (e) { A.busy = ""; A.err = keyErr(e) || P.errText(e); render(); return undefined; }
+    catch (e) { A.busy = ""; fail(keyErr(e) || P.errText(e)); return undefined; }
   };
   if (act !== "leave") A.leave = false;
   if (act === "push-on" || act === "push-off" || act === "push-test") return pushAction(act);
@@ -1197,7 +1247,7 @@ async function acctAction(act, btn) {
     case "pw-cancel": A.pwEdit = false; render(); return;
     case "pw-save": {
       const o = ($("#pw-old") || {}).value || "", n = ($("#pw-new") || {}).value || "";
-      if (n.length < 8) { A.err = "Das neue Passwort braucht mindestens 8 Zeichen."; render(); return; }
+      if (n.length < 8) { fail("Das neue Passwort braucht mindestens 8 Zeichen."); return; }
       const ok = await run(() => acc.password(o, n).then(() => true), "Passwort geändert");
       if (ok) { A.pwEdit = false; render(); }
       return;
@@ -1281,11 +1331,17 @@ function needNames() {
 
 /* ---------- sheet ---------- */
 const sheetEl = $("#sheet"), panel = $("#sheet-panel");
+let opener = null;
+/* Solange ein Dialog offen ist, sind Seite und Navigation für Tastatur und Screenreader gesperrt */
+function outside(off) { app.inert = off; $("nav.bottom").inert = off; }
 function openSheet(mode, data) {
   if (S.sheet && S.sheet.ctl) S.sheet.ctl.abort();
   const wasOpen = !!S.sheet;
+  if (!wasOpen) { const ae = document.activeElement; opener = ae && app.contains(ae) ? { el: ae, id: ae.dataset.open } : null; }
   S.sheet = Object.assign({ mode }, data || {});
   sheetEl.hidden = false;
+  panel.style.transform = "";
+  outside(true);
   if (wasOpen) panel.style.animation = "none"; else panel.style.animation = "";
   document.body.classList.add("locked");
   document.documentElement.classList.add("locked");
@@ -1297,6 +1353,12 @@ function closeSheet() {
   if (S.sheet && S.sheet.ctl) S.sheet.ctl.abort();
   S.sheet = null;
   sheetEl.hidden = true;
+  panel.style.transform = "";
+  outside(false);
+  /* Fokus zurück auf das Element, das den Dialog geöffnet hat (die Ansicht kann neu gezeichnet sein) */
+  const back = opener && (opener.el.isConnected ? opener.el : opener.id && app.querySelector(`[data-open="${CSS.escape(opener.id)}"]`));
+  opener = null;
+  if (back) back.focus({ preventScroll: true });
   document.body.classList.remove("locked");
   document.documentElement.classList.remove("locked");
 }
@@ -1305,13 +1367,13 @@ function renderSheet() {
   if (!s) return;
   const fn = { add: sheetAdd, detail: sheetDetail, form: sheetForm, bulk: sheetBulk, doctor: sheetDoctor, checkin: sheetCheckin, snooze: sheetSnooze, scan: sheetScan, photocheck: sheetPhotoCheck, guide: sheetGuide, cutting: sheetCutting, timeline: sheetTimeline }[s.mode];
   const r = fn(s);
-  const top = panel.scrollTop;
-  panel.innerHTML = `<div class="sheet-head"><h2 id="sheet-title">${esc(r.title)}</h2><button class="icon-btn" data-close aria-label="Schliessen">✕</button></div><div class="sheet-body">${r.body}</div>`;
+  const top = panel.scrollTop, heroLeft = ($("#sheet-panel .hero") || {}).scrollLeft || 0;
+  panel.innerHTML = `<div class="sheet-head"><span class="grab" aria-hidden="true"></span><h2 id="sheet-title">${esc(r.title)}</h2><button class="icon-btn" data-close aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div><div class="sheet-body">${r.body}</div>`;
   if (s.mode === "detail" || s.mode === "timeline") panel.scrollTop = top;
+  if (s.mode === "detail" && heroLeft) $("#sheet-panel .hero").scrollLeft = heroLeft;
   if (r.bind) r.bind();
   fillMeters();
 }
-function fact(label, value) { return `<div class="fact"><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`; }
 function spark(hs) {
   const w = 280, h = 64, px = 8, py = 8, n = hs.length;
   const x = i => px + (n === 1 ? 0 : i * (w - 2 * px) / (n - 1));
@@ -1349,55 +1411,62 @@ function sheetDetail(s) {
   const hint = W ? intervalHint(p) : null;
   const parent = p.parentId ? getP(p.parentId) : null;
   const kids = S.plants.filter(x => x.parentId === p.id).sort(byName);
-  const acts = [];
-  if (W) acts.push(`<button class="btn water" data-act="water">${wet ? "Wasser gewechselt" : "Gegossen"}</button>`);
-  if (W && wet) acts.push(`<button class="btn" data-act="potted">Eingetopft</button>`);
-  if (W && !wet) acts.push(`<button class="btn" data-act="snooze">Erde noch feucht</button>`);
-  if (W) acts.push(`<button class="btn" data-act="checkin">Check-in</button>`);
-  if (canPhotoCheck()) acts.push(`<button class="btn" data-act="photocheck">Foto-Check</button>`);
-  if (S.sample) acts.push(`<button class="btn" data-act="doctor">Pflanzendoktor</button>`, `<button class="btn" data-act="guide">Umtopfen &amp; Erde</button>`);
-  if (W && !wet) acts.push(`<button class="btn" data-act="fert">Gedüngt</button>`, `<button class="btn" data-act="repot">Umgetopft</button>`);
-  if (W && !wet) acts.push(`<button class="btn" data-act="cutting">Ableger erfassen</button>`);
-  const meterText = wet ? (d <= 0 ? "Wasser wechseln" : `Wasser wechseln ${dueText(d)}`) : !validYmd(p.lastWatered) ? "Noch nie gegossen erfasst" : d <= 0 ? "Substrat trocken: giessen" : `Noch etwa ${plural(d, "Tag", "Tage")} feucht`;
+  const quick = [];
+  const q = (act, icon, label, on) => quick.push(`<button data-act="${act}"${on ? ` class="on"` : ""}>${icon}<span>${label}</span></button>`);
+  if (W && wet) q("potted", IC.repot, "Eingetopft");
+  if (W && !wet) q("fert", IC.fert, "Gedüngt", fertDue(p) !== null && fertDue(p) <= 0);
+  if (canPhotoCheck()) q("photocheck", IC.photo, "Foto-Check", (photoDueIn(p) ?? 1) <= 0);
+  if (S.sample) q("doctor", IC.doctor, "Doktor", !!p.health && p.health <= 2);
+  if (W) q("checkin", IC.heart, "Check-in");
+  const menu = [];
+  const m2 = (act, icon, label, cls = "", dis = false) => menu.push(`<li><button data-act="${act}"${cls ? ` class="${cls}"` : ""}${dis ? " disabled" : ""}>${icon}<span>${label}</span></button></li>`);
+  if (S.sample) m2("guide", IC.book, "Anleitung: Umtopfen und Erde");
+  if (W && !wet) { m2("repot", IC.repot, "Heute umgetopft"); m2("cutting", IC.cutting, "Ableger erfassen"); }
+  if (W) m2("edit", IC.pen, "Angaben bearbeiten");
+  if (W && S.sample) { const busy = sketchJobs.has(p.id); m2("resketch", IC.sketch, busy ? "Skizze wird gezeichnet …" : cleanSketch(p.sketch) ? "Skizze neu zeichnen" : "Skizze zeichnen", "", busy); }
+  if (W) m2("delete", IC.trash, s.confirmDel ? "Ja, endgültig löschen" : "Pflanze löschen", s.confirmDel ? "danger sure" : "danger");
+  const meterText = wet ? (d <= 0 ? "Wasser wechseln" : `Wasser wechseln ${dueText(d)}`) : !validYmd(p.lastWatered) ? "Noch nie gegossen erfasst" : d <= 0 ? "Die Erde ist trocken" : `Noch etwa ${plural(d, "Tag", "Tage")} feucht`;
   const base = clampInt(p.intervalDays, 1, 90, 7), eff = interval(p);
   const seasonNote = !wet && eff !== base && S.settings.seasonal !== false ? ` (an den ${season().name} angepasst)` : "";
   const rn = SC.repotNext(p, today()), rd = repotDue(p);
   const repotText = wet ? "nach dem Bewurzeln" : rn === null ? "keine Erinnerung" : rd <= 0 ? "jetzt fällig" : `ab ${fmtDate(rn)}`;
   const lastRepot = validYmd(p.lastRepotted) ? `, zuletzt ${fmtDate(p.lastRepotted)}` : "";
   const fertText = fd ? `alle ${fd} Tage${validYmd(p.lastFertilized) ? `, zuletzt ${fmtDate(p.lastFertilized)}` : ""}${S.settings.seasonal !== false && SC.restMonth(today()) ? " (Winterpause bis Ende Februar)" : ""}` : "pausiert";
+  const art = [p.photoId ? `<img class="hero-img" src="${esc(photoUrl(p.photoId))}" alt="Foto von ${esc(nm(p))}">` : "", cleanSketch(p.sketch) || !p.photoId ? thumb(p, "hero-img") : ""].filter(Boolean);
+  const line = (label, value) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`;
   const body = `
-    ${p.photoId ? `<img class="hero" src="${esc(photoUrl(p.photoId))}" alt="Foto von ${esc(nm(p))}">` : ""}
-    <div>
-      ${p.species ? `<p class="sp" style="font-size:1.375rem;margin:0">${esc(str(p.species, 80))}</p>` : ""}
-      <p class="muted">${esc(str(p.room, 60) || "Kein Raum erfasst")}</p>
-      <div class="chips">${wet ? `<span class="chip c-water">Ableger im Wasser</span>` : ""}${dueChip(d)}${healthChip(p.health)}${validYmd(p.snoozeUntil) && p.snoozeUntil > today() ? `<span class="chip c-dry">verschoben bis ${fmtDate(p.snoozeUntil)}</span>` : ""}${rd !== null && rd <= 0 ? `<span class="chip c-dry">umtopfen</span>` : ""}</div>
-      ${parent ? `<p class="small" style="margin:8px 0 0">Ableger von <button class="linkish" data-act="open-plant" data-id="${esc(parent.id)}">${esc(nm(parent))}</button></p>` : ""}
+    <div class="hero hscroll${art.length > 1 ? " two-up" : ""}" data-keep="hero">${art.join("")}</div>
+    <div class="ident">
+      ${p.species ? `<p class="sp">${esc(str(p.species, 80))}</p>` : ""}
+      <p class="muted">${esc([str(p.room, 60) || "Kein Raum erfasst", p.health ? `Zustand ${HEALTH[clampInt(p.health, 1, 5, 3)].toLowerCase()}` : ""].filter(Boolean).join(" · "))}</p>
+      ${wet || (validYmd(p.snoozeUntil) && p.snoozeUntil > today()) || (rd !== null && rd <= 0) ? `<div class="chips">${wet ? `<span class="chip c-water">Ableger im Wasser</span>` : ""}${validYmd(p.snoozeUntil) && p.snoozeUntil > today() ? `<span class="chip c-dry">Verschoben bis ${fmtDate(p.snoozeUntil)}</span>` : ""}${rd !== null && rd <= 0 ? `<span class="chip c-dry">Umtopfen fällig</span>` : ""}</div>` : ""}
+      ${parent ? `<p class="small">Ableger von <button class="linkish" data-act="open-plant" data-id="${esc(parent.id)}">${esc(nm(parent))}</button></p>` : ""}
     </div>
-    <div class="meter">
-      <div class="meter-row"><strong>${esc(meterText)}</strong><span class="muted">${Math.round(m * 100)} %</span></div>
+    <section class="panel status">
+      <div class="meter-row"><strong>${esc(meterText)}</strong><span class="muted">${d < 0 ? `<span class="late">${esc(dueText(d))}</span>` : d > 0 ? fmtDate(nextWater(p)) : "heute"}</span></div>
       <div class="meter-bar" data-m="${m.toFixed(3)}" data-id="${esc(p.id)}" role="img" aria-label="Substratfeuchte ${Math.round(m * 100)} Prozent"><i style="width:${((S.prevM[p.id] ?? 0) * 100).toFixed(1)}%"></i></div>
-    </div>
-    ${p.careNote ? `<p class="note"><strong>Hinweis:</strong> ${esc(str(p.careNote, 300))}</p>` : ""}
-    ${wet ? `<p class="note">Wasser jede Woche wechseln. Sobald die Wurzeln 3 bis 5 cm lang sind, in kleine Töpfe mit lockerer Erde setzen und «Eingetopft» antippen. Dann gilt der normale Giessplan.</p>` : ""}
+      ${W ? `<div class="btn-row grow"><button class="btn${d <= 0 ? " water" : ""}" data-act="water">${wet ? "Wasser gewechselt" : "Gegossen"}</button>${!wet && d <= 1 ? `<button class="btn" data-act="snooze">Noch feucht</button>` : ""}</div>` : ""}
+    </section>
     ${hint ? hintHtml(p, hint) : ""}
-    ${acts.length ? `<div class="actions">${acts.join("")}</div>` : ""}
+    ${quick.length ? `<div class="quick">${quick.join("")}</div>` : ""}
+    ${wet ? `<p class="note">Wasser jede Woche wechseln. Sobald die Wurzeln 3 bis 5 cm lang sind, in kleine Töpfe mit lockerer Erde setzen und «Eingetopft» antippen. Dann gilt der normale Giessplan.</p>` : ""}
+    <section><h3>Pflege</h3>
+    ${p.careNote ? `<p class="carenote">${esc(str(p.careNote, 300))}</p>` : ""}
     <dl class="facts">
-      ${fact(wet ? "Wasser wechseln" : "Giessen", `alle ${eff} Tage${seasonNote}`)}
-      ${wet ? "" : fact("Menge", p.amount || "–")}
-      ${fact(wet ? "Zuletzt gewechselt" : "Zuletzt gegossen", validYmd(p.lastWatered) ? `${fmtDate(p.lastWatered)}, ${ago(p.lastWatered)}` : "noch nie")}
-      ${fact("Nächstes Mal", d <= 0 ? "jetzt" : `${fmtDate(nextWater(p))}, ${dueText(d)}`)}
-      ${fact("Lichtbedarf", p.light || "–")}
-      ${p.spot ? fact("Standort", str(p.spot, 200)) : ""}
-      ${canPhotoCheck() && photoDueIn(p) !== null ? fact("Foto-Check", photoDueIn(p) <= 0 ? "fällig" : dueText(photoDueIn(p))) : ""}
-      ${wet ? "" : fact("Düngen", fertText)}
-      ${fact("Umtopfen", repotText + lastRepot)}
-    </dl>
+      ${line(wet ? "Wasser wechseln" : "Giessen", `alle ${eff} Tage${wet ? "" : `, ${amountText(p).toLowerCase().replace("wasser", "Wasser").replace("menge", "Menge")}`}${seasonNote}`)}
+      ${line(wet ? "Zuletzt gewechselt" : "Zuletzt gegossen", validYmd(p.lastWatered) ? `${ago(p.lastWatered)}${diffDays(p.lastWatered, today()) > 1 ? `, ${fmtDate(p.lastWatered)}` : ""}` : "noch nie")}
+      ${line("Licht", p.light || "–")}
+      ${p.spot ? line("Standort", str(p.spot, 200)) : ""}
+      ${wet ? "" : line("Düngen", fertText)}
+      ${line("Umtopfen", repotText + lastRepot)}
+      ${canPhotoCheck() && photoDueIn(p) !== null ? line("Foto-Check", photoDueIn(p) <= 0 ? "fällig" : dueText(photoDueIn(p))) : ""}
+    </dl></section>
     ${hs.length >= 2 ? `<section><h3>Gesundheit</h3>${spark(hs)}</section>` : ""}
     <section><div class="sec-head"><h3>Foto-Zeitstrahl</h3>${photos.length || (W && S.assets) ? `<button class="linkish" data-act="timeline">${photos.length ? `Alle ${photos.length} ansehen` : "Erstes Foto hinzufügen"}</button>` : ""}</div>
       ${photos.length ? `<div class="gallery hscroll">${photos.slice(0, 12).map(x => `<figure data-act="timeline" data-photo="${esc(x.id)}"><img src="${esc(photoUrl(x.id))}" alt="Foto vom ${fmtDate(x.d)}" loading="lazy"><figcaption>${fmtDate(x.d)}</figcaption></figure>`).join("")}</div>` : `<p class="muted small">Fotografiere die Pflanze ab und zu aus dem gleichen Winkel. So siehst du, wie sie wächst, und der Pflanzendoktor kann zwei Fotos vergleichen.</p>`}</section>
     ${kids.length ? `<section><h3>Ableger</h3><ul class="kids">${kids.map(k => `<li><button class="linkish" data-act="open-plant" data-id="${esc(k.id)}">${esc(nm(k))}</button> <span class="muted small">${inWater(k) ? "im Wasser" : "eingetopft"}${validYmd(str(k.createdAt, 10)) ? `, seit ${fmtDate(str(k.createdAt, 10))}` : ""}</span></li>`).join("")}</ul></section>` : ""}
     <section><h3>Verlauf</h3>${log.length ? `<ul class="log">${log.slice(0, 15).map(logItem).join("")}</ul>` : `<p class="muted">Noch keine Einträge.</p>`}</section>
-    ${W ? `<div class="btn-row"><button class="btn" data-act="edit">Bearbeiten</button>${S.sample ? `<button class="btn" data-act="resketch"${sketchJobs.has(p.id) ? " disabled" : ""}>${sketchJobs.has(p.id) ? "Skizze wird gezeichnet …" : (cleanSketch(p.sketch) ? "Skizze neu zeichnen" : "Skizze zeichnen")}</button>` : ""}<button class="btn danger" data-act="delete">${s.confirmDel ? "Ja, endgültig löschen" : "Löschen"}</button></div>` : ""}`;
+    ${menu.length ? `<ul class="menu surface">${menu.join("")}</ul>` : ""}`;
   return { title: nm(p), body };
 }
 
@@ -1494,7 +1563,7 @@ function sheetTimeline(s) {
   }).join("");
   return {
     title: `Fotos: ${nm(p)}`,
-    body: `${W && S.assets ? `<div class="btn-row"><input id="tl-cam" class="vh" type="file" accept="image/*" capture="environment"><label class="btn primary" for="tl-cam">${CAM_ICON}Foto aufnehmen</label><input id="tl-lib" class="vh" type="file" accept="image/*"><label class="btn" for="tl-lib">Aus Fotos wählen</label></div>
+    body: `${W && S.assets ? `<div class="btn-row grow"><input id="tl-cam" class="vh" type="file" accept="image/*" capture="environment"><label class="btn primary" for="tl-cam">${CAM_ICON}Foto aufnehmen</label><input id="tl-lib" class="vh" type="file" accept="image/*"><label class="btn" for="tl-lib">Aus Fotos wählen</label></div>
         <div class="field"><label for="tl-note">Notiz zum nächsten Foto (optional)</label><input id="tl-note" data-keepval maxlength="200" placeholder="z. B. Zwei neue Blätter" autocomplete="off"></div>` : ""}
       ${s.upBusy ? `<p class="status" role="status">Foto wird hochgeladen …</p>` : ""}
       ${photos.length >= 2 ? `<p class="muted small">${s.sel.length === 2 ? "" : s.sel.length === 1 ? "Wähle noch ein zweites Foto zum Vergleichen." : "Tippe zwei Fotos an, um sie nebeneinander zu vergleichen."}</p>` : ""}
@@ -1605,9 +1674,9 @@ function sheetSnooze(s) {
   const p = getP(s.id) || {};
   return {
     title: "Erde noch feucht?",
-    body: `<p class="muted">Dann warte mit ${esc(nm(p))}. Steck einen Finger 2 bis 3 cm tief in die Erde: Fühlt sie sich kühl und feucht an, braucht die Pflanze noch kein Wasser.</p>
-      <div class="actions">
-        <button class="btn primary" data-act="snooze-n" data-days="1">Morgen nochmals prüfen</button>
+    body: `<p class="muted">Dann warte noch mit ${esc(nm(p))}. Steck einen Finger 2 bis 3 cm tief in die Erde: Fühlt sie sich kühl und feucht an, braucht die Pflanze noch kein Wasser. Wann soll die App wieder fragen?</p>
+      <div class="btn-row grow">
+        <button class="btn primary" data-act="snooze-n" data-days="1">Morgen</button>
         <button class="btn" data-act="snooze-n" data-days="2">In 2 Tagen</button>
         <button class="btn" data-act="snooze-n" data-days="3">In 3 Tagen</button>
       </div>
@@ -1637,7 +1706,7 @@ function sheetForm(s) {
         <div class="field"><label for="f-interval">${inWater(p) ? "Wasser wechseln alle … Tage" : "Giessen alle … Tage"}</label><input id="f-interval" type="number" inputmode="numeric" min="1" max="90" value="${esc(s.id && getP(s.id) ? interval(p) : (p.intervalDays ?? 7))}"${inWater(p) ? " disabled" : ""}></div>
         <div class="field"><label for="f-amount">Menge</label><select id="f-amount">${opt(AMOUNT, p.amount || "Mittel")}</select></div>
         <div class="field"><label for="f-light">Lichtbedarf</label><select id="f-light">${opt(LIGHT, p.light || "Hell, indirekt")}</select></div>
-        <div class="field"><label for="f-fert">Düngen alle … Tage (0 = pausiert)</label><input id="f-fert" type="number" inputmode="numeric" min="0" max="365" value="${esc(p.fertilizeDays ?? 0)}"></div>
+        <div class="field"><label for="f-fert">Düngen alle … Tage</label><input id="f-fert" type="number" inputmode="numeric" min="0" max="365" value="${esc(p.fertilizeDays ?? 0)}"><span class="muted small">0 = pausiert</span></div>
       </div>
       <div class="field"><label for="f-last">Zuletzt gegossen</label><input id="f-last" type="date" max="${today()}" value="${esc(last)}"></div>
       <div class="two">
@@ -1646,7 +1715,7 @@ function sheetForm(s) {
       </div>
       ${p.spot ? `<p class="muted small"><strong>Standort:</strong> ${esc(str(p.spot, 200))}</p>` : ""}
       <div class="field"><label for="f-note">Hinweis für die Vertretung</label><textarea id="f-note" maxlength="300" placeholder="z. B. Nur von unten giessen, Untersetzer nach 15 Minuten leeren.">${esc(p.careNote)}</textarea></div>
-      ${S.assets ? `<div class="field"><label for="f-photo">${p.photoId ? "Foto ersetzen" : "Foto"}</label><input id="f-photo" type="file" accept="image/*"></div>` : ""}
+      ${S.assets ? `<div class="field"><span class="flabel">Foto</span><input id="f-photo" class="vh" type="file" accept="image/*"><label class="btn" for="f-photo">${CAM_ICON}<span>${p.photoId ? "Foto ersetzen" : "Foto wählen"}</span></label></div>` : ""}
       <p id="f-err" class="err" role="alert"></p>
       <div class="btn-row"><button class="btn primary" type="submit" id="f-save">Speichern</button>${s.id ? `<button class="btn" type="button" data-act="back">Abbrechen</button>` : `<button class="btn" type="button" data-close>Abbrechen</button>`}</div>
     </form>`,
@@ -1736,7 +1805,7 @@ function parseLine(l) {
 }
 function bulkPreview(items) {
   return `<p class="muted small">Prüfe die Vorschläge. Alles lässt sich später pro Pflanze anpassen.</p>
-    <ul class="rows">${items.map((x, i) => `<li class="row check"><input type="checkbox" id="b-${i}" checked><div class="row-main"><label for="b-${i}" class="row-name">${esc(x.name)}</label>${x.species ? `<span class="sp">${esc(x.species)}</span>` : ""}<span class="row-meta">${esc([x.room, `alle ${x.intervalDays} Tage`, x.amount, x.light].filter(Boolean).join(" · "))}${x.fertilizeDays ? ` · düngen alle ${x.fertilizeDays} Tage` : ""}</span>${x.careNote ? `<span class="row-note">${esc(x.careNote)}</span>` : ""}</div></li>`).join("")}</ul>
+    <ul class="surface">${items.map((x, i) => `<li class="pickrow"><input type="checkbox" id="b-${i}" checked><div class="task-main"><label for="b-${i}" class="task-name">${esc(x.name)}</label>${x.species ? `<span class="sp">${esc(x.species)}</span>` : ""}<span class="task-meta">${esc([x.room, `alle ${x.intervalDays} Tage`, x.amount, x.light].filter(Boolean).join(" · "))}${x.fertilizeDays ? ` · düngen alle ${x.fertilizeDays} Tage` : ""}</span>${x.careNote ? `<span class="ev-note">${esc(x.careNote)}</span>` : ""}</div></li>`).join("")}</ul>
     <button class="btn primary block" type="button" data-act="bulk-create" id="b-create" style="margin-top:12px">${plural(items.length, "Pflanze", "Pflanzen")} anlegen</button>`;
 }
 async function bulkSuggest() {
@@ -1793,8 +1862,8 @@ function sheetDoctor(s) {
       <p class="muted">${img ? `Fotografiere ${esc(nm(p))} ganz und nah beim Problem, etwa Blätter oder Erde. ` : ""}Beschreib kurz, was dir auffällt. Claude bezieht Giessverlauf, Standort und Jahreszeit mit ein.</p>
       ${img ? `<div class="field"><span class="flabel" id="d-count">${docCountText(s)}</span>
         <div class="thumbs" id="d-thumbs">${docThumbs(s)}</div>
-        <div class="btn-row" id="d-add"${(s.photos || []).length >= docMax() ? " hidden" : ""}>
-          <input id="d-cam" class="vh" type="file" accept="image/*" capture="environment"><label class="btn primary" for="d-cam">${CAM_ICON}Foto aufnehmen</label>
+        <div class="btn-row grow" id="d-add"${(s.photos || []).length >= docMax() ? " hidden" : ""}>
+          <input id="d-cam" class="vh" type="file" accept="image/*" capture="environment"><label class="btn" for="d-cam">${CAM_ICON}Foto aufnehmen</label>
           <input id="d-lib" class="vh" type="file" accept="image/*" multiple><label class="btn" for="d-lib">Aus Fotos wählen</label>
         </div></div>` : ""}
       <div class="field"><label for="d-text">Was fällt dir auf?</label><textarea id="d-text" rows="3" placeholder="z. B. Untere Blätter werden gelb, Erde riecht muffig."></textarea></div>
@@ -1915,7 +1984,7 @@ function sheetCheckin(s) {
         <div class="seg">${[1, 2, 3, 4, 5].map(i => `<input type="radio" name="health" id="h-${i}" value="${i}"${i === h ? " checked" : ""}><label for="h-${i}">${HEALTH[i]}</label>`).join("")}</div>
       </fieldset>
       <div class="field"><label for="c-note">Notiz</label><textarea id="c-note" rows="3" maxlength="500" placeholder="z. B. Neues Blatt, Spitzen braun, Schädlinge gesehen"></textarea></div>
-      ${S.assets ? `<div class="field"><label for="c-photo">Foto für den Fotoverlauf</label><input id="c-photo" type="file" accept="image/*"></div>
+      ${S.assets ? `<div class="field"><span class="flabel">Foto für den Zeitstrahl</span><input id="c-photo" class="vh" type="file" accept="image/*"><label class="btn" for="c-photo">${CAM_ICON}<span>Foto wählen</span></label></div>
       <label class="inline"><input type="checkbox" id="c-cover"${p.photoId ? "" : " checked"}> Als Titelbild verwenden</label>` : ""}
       <p id="c-err" class="err" role="alert"></p>
       <div class="btn-row"><button class="btn primary" type="submit" id="c-save">Check-in speichern</button><button class="btn ghost" type="button" data-act="back">Zurück</button></div>
@@ -2018,7 +2087,7 @@ function sheetScan(s) {
           <div class="field"><label for="s-interval">Giessen alle … Tage</label><input id="s-interval" type="number" inputmode="numeric" min="1" max="90" value="${d.intervalDays}"></div>
           <div class="field"><label for="s-amount">Menge</label><select id="s-amount">${opt(AMOUNT, d.amount)}</select></div>
           <div class="field"><label for="s-light">Lichtbedarf</label><select id="s-light">${opt(LIGHT, d.light)}</select></div>
-          <div class="field"><label for="s-fert">Düngen alle … Tage (0 = pausiert)</label><input id="s-fert" type="number" inputmode="numeric" min="0" max="365" value="${d.fertilizeDays}"></div>
+          <div class="field"><label for="s-fert">Düngen alle … Tage</label><input id="s-fert" type="number" inputmode="numeric" min="0" max="365" value="${d.fertilizeDays}"><span class="muted small">0 = pausiert</span></div>
         </div>
         <div class="field"><label for="s-note">Hinweis für die Vertretung</label><textarea id="s-note" maxlength="300">${esc(d.careNote)}</textarea></div>
       </div>
@@ -2247,8 +2316,8 @@ async function copyPlan(btn) {
   const ta = $("#plan-text");
   try {
     await navigator.clipboard.writeText(text);
-    btn.textContent = "Kopiert. Jetzt in eine Nachricht einfügen";
-    setTimeout(() => { if (btn.isConnected) btn.textContent = "Plan als Text kopieren"; }, 3000);
+    btn.textContent = "Kopiert"; toast("Plan kopiert. Füg ihn in eine Nachricht ein.");
+    setTimeout(() => { if (btn.isConnected) btn.textContent = "Text kopieren"; }, 3000);
   } catch {
     if (ta) { ta.hidden = false; ta.value = text; ta.focus(); ta.select(); }
     btn.textContent = "Text unten markieren und kopieren";
@@ -2262,7 +2331,7 @@ app.addEventListener("click", e => {
     if (st.hasAttribute("data-export")) return doExport(st);
     return acctAction(st.dataset.acct, st);
   }
-  const t = e.target.closest("[data-find],[data-have],[data-guide],[data-guide-name],[data-adopt],[data-fert-all],[data-water],[data-snooze],[data-fert],[data-doctor],[data-water-all],[data-new],[data-bulk],[data-scan],[data-add],[data-sketch-all],[data-sketch-stop],[data-photo-every],[data-day],[data-room],[data-copy-plan],[data-scan-new],[data-repot],[data-repot-later],[data-open]");
+  const t = e.target.closest("[data-find],[data-have],[data-guide],[data-guide-name],[data-adopt],[data-fert-all],[data-water],[data-snooze],[data-fert],[data-doctor],[data-water-all],[data-water-room],[data-month],[data-month-toggle],[data-sort],[data-clear-filter],[data-hist-more],[data-share-plan],[data-new],[data-bulk],[data-scan],[data-add],[data-sketch-all],[data-sketch-stop],[data-photo-every],[data-day],[data-room],[data-copy-plan],[data-scan-new],[data-repot],[data-repot-later],[data-open]");
   if (!t) return;
   if (t.hasAttribute("data-find")) return runFinder();
   if (t.hasAttribute("data-have")) { const n = str(S.finder.have, 60); if (n) openGuide({ name: n }); else { const el = $("#n-have"); if (el) el.focus(); } return; }
@@ -2273,7 +2342,7 @@ app.addEventListener("click", e => {
     return t.hasAttribute("data-adopt") ? openSheet("form", { prefill: { name: x.name, species: x.species, room: S.finder.room } }) : openGuide({ name: x.name, species: x.species });
   }
   if (t.hasAttribute("data-fert-all")) return fertAll();
-  if (t.hasAttribute("data-repot")) return repot(t.dataset.repot);
+  if (t.hasAttribute("data-repot")) return tick(t, t.dataset.repot, repot);
   if (t.hasAttribute("data-repot-later")) return repotLater(t.dataset.repotLater);
   if (t.hasAttribute("data-scan")) return openSheet("scan", {});
   if (t.hasAttribute("data-scan-new")) return openSheet("scan", { fromNew: true });
@@ -2281,24 +2350,36 @@ app.addEventListener("click", e => {
   if (t.hasAttribute("data-sketch-all")) return sketchAll();
   if (t.hasAttribute("data-sketch-stop")) { if (S.batch) { S.batch.stop = true; render(); } return; }
   if (t.hasAttribute("data-photo-every")) return savePhotoEvery(clampInt(t.dataset.photoEvery, 0, 90, 14));
-  if (t.hasAttribute("data-water")) return water(t.dataset.water);
+  if (t.hasAttribute("data-water")) return tick(t, t.dataset.water, water);
   if (t.hasAttribute("data-snooze")) return openSheet("snooze", { id: t.dataset.snooze });
-  if (t.hasAttribute("data-fert")) return fertilize(t.dataset.fert);
+  if (t.hasAttribute("data-fert")) return tick(t, t.dataset.fert, fertilize);
   if (t.hasAttribute("data-doctor")) return openSheet("doctor", { id: t.dataset.doctor });
   if (t.hasAttribute("data-water-all")) return waterAll();
+  if (t.hasAttribute("data-water-room")) return waterAll(t.dataset.waterRoom);
   if (t.hasAttribute("data-new")) return openSheet("form", {});
   if (t.hasAttribute("data-bulk")) return openSheet("bulk", {});
   if (t.hasAttribute("data-day")) {
     S.day = clampInt(t.dataset.day, 0, CAL_DAYS - 1, 0);
+    if (S.month !== null) S.month = addDays(today(), S.day).slice(0, 7);
     render();
-    const b = app.querySelector(`.strip [data-day="${S.day}"]`);
-    if (b && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-    return;
+    return showDay();
   }
+  if (t.hasAttribute("data-month-toggle")) { S.month = S.month === null ? addDays(today(), S.day).slice(0, 7) : null; render(); showDay("auto"); return; }
+  if (t.hasAttribute("data-month")) { S.month = SC.addMonths(S.month + "-01", Number(t.dataset.month)).slice(0, 7); return render(); }
+  if (t.hasAttribute("data-sort")) { S.filter.sort = t.dataset.sort; return render(); }
+  if (t.hasAttribute("data-clear-filter")) { S.filter.q = ""; S.filter.room = ""; return render(); }
+  if (t.hasAttribute("data-hist-more")) { S.histMax += 60; return render(); }
+  if (t.hasAttribute("data-share-plan")) { navigator.share({ title: "Giessplan", text: planText() }).catch(() => {}); return; }
   if (t.hasAttribute("data-room")) { S.filter.room = t.dataset.room; return render(); }
   if (t.hasAttribute("data-copy-plan")) return copyPlan(t);
   if (t.hasAttribute("data-open")) return openSheet("detail", { id: t.dataset.open });
 });
+function showDay(behavior = "smooth") {
+  const b = app.querySelector(`.strip [data-day="${S.day}"]`);
+  if (b && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "center", behavior });
+}
+/* Aufgeklappte Gruppen merken, damit sie beim Neuzeichnen offen bleiben */
+app.addEventListener("toggle", e => { const g = e.target.dataset && e.target.dataset.group; if (g) S.open[e.target.open ? "add" : "delete"](g); }, true);
 app.addEventListener("keydown", e => {
   const enterAct = { "key-in": "key-save", "join-code": "join", "hh-name": "hh-name-save", "pw-new": "pw-save" }[e.target.id];
   if (e.key === "Enter" && enterAct) { e.preventDefault(); acctAction(enterAct, e.target); return; }
@@ -2425,6 +2506,7 @@ panel.addEventListener("change", e => {
   const s = S.sheet, id = e.target.id;
   if (!s) return;
   const file = e.target.files && e.target.files[0];
+  if ((id === "f-photo" || id === "c-photo") && file) { const l = panel.querySelector(`label.btn[for="${id}"] span`); if (l) l.textContent = "Foto gewählt, antippen zum Ändern"; }
   if ((id === "scan-cam" || id === "scan-lib") && file) startScan(file);
   if ((id === "pc-cam" || id === "pc-lib") && file) runPhotoCheck(file);
   if ((id === "tl-cam" || id === "tl-lib") && file) { timelineUpload(file); e.target.value = ""; }
@@ -2451,7 +2533,31 @@ async function saveSetting(patch, msg) {
   catch (e) { S.settings = prev; render(); writeErr(e); }
 }
 const savePhotoEvery = v => saveSetting({ photoCheckDays: v }, v ? `Foto-Check alle ${v} Tage` : "Foto-Check ausgeschaltet");
-sheetEl.addEventListener("click", e => { if (e.target === sheetEl) closeSheet(); });
+/* Tippen neben den Dialog schliesst ihn, ausser es stehen schon Eingaben drin */
+sheetEl.addEventListener("click", e => { if (e.target === sheetEl && !(S.sheet && S.sheet.dirty)) closeSheet(); });
+panel.addEventListener("input", () => { if (S.sheet) S.sheet.dirty = true; });
+/* Am Kopf nach unten ziehen schliesst den Dialog */
+let drag = null;
+panel.addEventListener("pointerdown", e => {
+  if (!e.isPrimary || !e.target.closest(".sheet-head") || e.target.closest("button")) return;
+  drag = { y: e.clientY, t: e.timeStamp, dy: 0 };
+  try { panel.setPointerCapture(e.pointerId); } catch { /* geht auch ohne */ }
+});
+panel.addEventListener("pointermove", e => {
+  if (!drag) return;
+  drag.dy = Math.max(0, e.clientY - drag.y) * (S.sheet && S.sheet.dirty ? 0.2 : 1);
+  panel.style.transition = "none";
+  panel.style.transform = drag.dy ? `translateY(${drag.dy}px)` : "";
+});
+function dragEnd(e) {
+  if (!drag) return;
+  const { dy, t } = drag, fast = dy > 40 && dy / Math.max(1, e.timeStamp - t) > 0.6;
+  drag = null;
+  panel.style.transition = "";
+  if (e.type === "pointerup" && !(S.sheet && S.sheet.dirty) && (dy > 120 || fast)) closeSheet(); else panel.style.transform = "";
+}
+panel.addEventListener("pointerup", dragEnd);
+panel.addEventListener("pointercancel", dragEnd);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && S.sheet) closeSheet(); });
 window.addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && S.loaded) render(); });
